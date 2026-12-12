@@ -1,0 +1,243 @@
+/* ── Price table ─────────────────────────────────────────────────────────── */
+
+.table {
+  width: 100%;
+  max-width: 860px;
+  border-collapse: collapse;
+  border-top: 1px solid var(--gold);
+}
+
+.table thead th {
+  padding: 12px 0;
+  font-size: var(--t-15);
+  font-weight: 500;
+  color: var(--stone);
+  text-align: left;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.table tbody th,
+.table tbody td {
+  padding: var(--s-16) 0;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+  font-size: var(--t-17);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.table tbody th {
+  font-weight: 500;
+  text-align: left;
+}
+
+/* The flex row lives inside the cell, so the cell itself stays a table cell
+   and its rule lines up with the rest of the row. */
+.sizeCell {
+  display: flex;
+  align-items: center;
+  gap: var(--s-16);
+}
+
+.table th:last-child,
+.table td:last-child {
+  text-align: right;
+}
+
+.glyph {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+@media (max-width: 479px) {
+  .glyph {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .glyph {
+    width: 84px;
+    height: 84px;
+  }
+
+  .table tbody th,
+  .table tbody td {
+    font-size: var(--t-21);
+  }
+}
+
+.price {
+  font-family: var(--display);
+  font-size: var(--t-36);
+  font-variation-settings: 'SOFT' 80, 'WONK' 0, 'opsz' 48;
+  letter-spacing: -0.01em;
+  color: var(--currant);
+}
+
+.table tbody td.price {
+  font-size: var(--t-36);
+}
+
+.tiers {
+  margin-top: var(--s-24);
+  padding: var(--s-16) var(--s-24);
+  background: var(--shelf);
+  border-left: 1px solid var(--gold);
+  max-width: 860px;
+}
+
+/* ── Menu blocks ─────────────────────────────────────────────────────────── */
+
+.menu {
+  display: grid;
+  gap: var(--s-16);
+}
+
+@media (min-width: 700px) {
+  .menu {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--gutter);
+  }
+}
+
+.menuBlock {
+  padding: var(--s-24);
+  background: var(--paper);
+  border-top: 1px solid var(--gold);
+}
+
+.menuBlock h3 {
+  margin-bottom: var(--s-16);
+  color: var(--currant);
+}
+
+.menuBlock p {
+  margin-top: var(--s-16);
+  font-size: var(--t-15);
+  color: var(--stone);
+}
+
+/* Name on the left, price on the right, a dotted leader between: a menu. */
+.lines {
+  margin: 0;
+}
+
+.lines div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-8);
+  padding-block: 8px;
+}
+
+.lines dt {
+  font-weight: 500;
+}
+
+.lines dt::after {
+  content: '';
+}
+
+.lines div::before {
+  content: '';
+  order: 1;
+  flex: 1;
+  min-width: 24px;
+  border-bottom: 1px dotted var(--hairline-strong);
+  transform: translateY(-4px);
+}
+
+.lines dd {
+  order: 2;
+  margin: 0;
+  text-align: right;
+  font-size: var(--t-15);
+  color: var(--stone);
+}
+
+/* ── Terms band ──────────────────────────────────────────────────────────── */
+
+.terms {
+  display: grid;
+  gap: var(--s-40);
+}
+
+@media (min-width: 860px) {
+  .terms {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-64);
+  }
+}
+
+.termsTitle {
+  font-size: var(--t-27);
+  padding-bottom: var(--s-16);
+  margin-bottom: var(--s-16);
+  border-bottom: 1px solid var(--gold);
+}
+
+/* ── Small bakes ─────────────────────────────────────────────────────────── */
+
+.bakes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-24) var(--s-16);
+}
+
+@media (min-width: 900px) {
+  .bakes {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gutter);
+  }
+}
+
+.bake {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.bakePhoto {
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.bakeName {
+  padding-top: 10px;
+  border-top: 1px solid var(--gold);
+  font-family: var(--display);
+  font-size: var(--t-21);
+  line-height: 1.2;
+  font-variation-settings: 'SOFT' 80, 'WONK' 0, 'opsz' 24;
+  letter-spacing: -0.01em;
+}
+
+.bake:hover .bakeName {
+  color: var(--currant);
+}
+
+.bakeLine {
+  margin-top: 2px;
+  font-size: var(--t-15);
+  line-height: 1.4;
+  color: var(--stone);
+}
+
+.cta {
+  margin-top: var(--s-64);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-24);
+}
+
+@media (min-width: 640px) {
+  .cta {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--s-40);
+  }
+}

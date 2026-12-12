@@ -1,40 +1,41 @@
 import type { Metadata } from 'next'
-import { MenuBrowser } from './MenuBrowser'
+import { Suspense, type ReactElement } from 'react'
+import { GalleryBrowser } from './GalleryBrowser'
+import { PageHead } from '@/components/PageHead'
 import { categories, products } from '@/lib/products'
 import { site } from '@/lib/site'
-import styles from './menu.module.css'
 
 export const metadata: Metadata = {
-  title: 'Menu',
+  title: 'Cake gallery',
   description:
-    'Every cake, cookie, cake pop and chocolate-covered strawberry we have made, grouped by category. Everything is quoted per order.',
+    'Custom fresh cream cakes in Frisco, TX: birthdays, baby showers, engagements, kids’ themes and fruit cakes, plus cookies, cake pops, strawberries and cupcakes. Every photo is a cake we made.',
+  alternates: { canonical: '/gallery' },
 }
 
-export default async function MenuPage() {
-  const [allProducts, allCategories] = await Promise.all([
-    products(),
-    categories(),
-  ])
+export default async function GalleryPage(): Promise<ReactElement> {
+  const [allProducts, allCategories] = await Promise.all([products(), categories()])
 
   return (
-    <section className="section">
-      <div className="container">
-        <div className={`${styles.intro} ${styles.sectionHead}`}>
-          <h1>The menu</h1>
-          <p>
-            Everything here is something we have actually made. Most orders are
-            custom, so treat these as starting points rather than a fixed list —
-            if you have seen something you like, send it to us.
-          </p>
-          {/* TODO(owner): lead time — src/content/site.json → leadTime.summary */}
-          <p className={styles.introNote}>
-            {site.priceLine} ·{' '}
-            {site.leadTime.summary ?? 'Lead time — ask when you enquire'}
-          </p>
-        </div>
+    <>
+      <PageHead title="Gallery">
+        <p>
+          Every photo here is something we made in our home kitchen. Seen one
+          you like? Tap it and ask for a cake like it.
+        </p>
+      </PageHead>
 
-        <MenuBrowser products={allProducts} categories={allCategories} />
-      </div>
-    </section>
+      <section className="section">
+        <div className="container">
+          {/* The filters live in the URL, which a client component reads. */}
+          <Suspense fallback={null}>
+            <GalleryBrowser
+              products={allProducts}
+              categories={allCategories}
+              occasions={site.occasions}
+            />
+          </Suspense>
+        </div>
+      </section>
+    </>
   )
 }

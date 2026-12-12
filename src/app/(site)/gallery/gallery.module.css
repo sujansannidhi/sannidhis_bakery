@@ -1,109 +1,120 @@
-.intro {
-  max-width: 54ch;
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-16);
-}
-
-.introNote {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--stone);
-  margin: 0;
-}
-
 /* ── Filters ─────────────────────────────────────────────────────────────── */
 
 .filters {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-8) var(--s-16);
-  padding-block: var(--s-24);
-  margin-bottom: var(--s-40);
-  border-bottom: 1px solid var(--hairline);
-  position: sticky;
-  top: 72px;
-  z-index: 50;
-  background: var(--paper);
+  flex-direction: column;
+  gap: var(--s-16);
+  padding-bottom: var(--s-24);
+  border-bottom: 1px solid var(--gold);
 }
 
-.filter {
-  display: inline-flex;
-  align-items: center;
+.filterRow {
+  display: flex;
+  flex-direction: column;
   gap: var(--s-8);
+}
+
+@media (min-width: 900px) {
+  .filterRow {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--s-24);
+  }
+
+  .filterLabel {
+    flex: 0 0 84px;
+  }
+}
+
+.filterLabel {
+  font-size: var(--t-15);
+  font-weight: 500;
+  color: var(--stone);
+}
+
+/* On a phone each row scrolls sideways and bleeds to the screen edge, so five
+   occasions never stack into a wall of buttons above the photographs. */
+.chips {
+  display: flex;
+  gap: var(--s-8);
+  overflow-x: auto;
+  margin-inline: calc(var(--margin) * -1);
+  padding: 4px var(--margin);
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .chips {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+.chip {
+  flex: none;
   min-height: 44px;
   padding-inline: var(--s-16);
-  background: none;
-  border: 1px solid var(--hairline);
-  border-radius: 2px;
+  background: var(--paper);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-control);
   cursor: pointer;
-  font-family: var(--body);
   font-size: var(--t-15);
   color: var(--ink);
-  transition: border-color 150ms ease, background 150ms ease;
+  white-space: nowrap;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
 }
 
-.filter:hover {
-  border-color: var(--ink);
+.chip:hover {
+  border-color: var(--currant);
+  color: var(--currant);
 }
 
-.filter[aria-pressed='true'] {
+.chip[aria-pressed='true'] {
   background: var(--currant);
   border-color: var(--currant);
   color: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--currant), inset 0 0 0 4px var(--gold-soft);
 }
 
-.filterCount {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  letter-spacing: 0.08em;
+.count {
+  margin-block: var(--s-24);
+  font-size: var(--t-15);
   color: var(--stone);
+  max-width: none;
 }
 
-.filter[aria-pressed='true'] .filterCount {
-  color: var(--sugar);
+.clear {
+  margin-left: var(--s-8);
 }
 
-/* ── Groups ──────────────────────────────────────────────────────────────── */
-
-.group {
-  margin-bottom: var(--s-104);
-  /* Clears the sticky header and filter bar when jumped to by anchor. */
-  scroll-margin-top: 150px;
+.empty {
+  padding: var(--s-40) var(--s-24);
+  background: var(--shelf);
+  border-top: 1px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
 }
 
-.groupHead {
-  margin-bottom: var(--s-40);
-}
+/* ── Grid ────────────────────────────────────────────────────────────────── */
 
-.groupTitle {
-  font-size: var(--t-36);
-  margin: 0 0 var(--s-8);
-}
-
-.groupLine {
-  color: var(--stone);
-  margin: 0;
-}
-
-/*
-  Masonry by columns.
-
-  Each photograph keeps its native ratio and the column packs them, so the grid
-  takes the source set's 16 aspect ratios as an input rather than fighting them.
-  A fixed-ratio card grid here would mean cropping every landscape shot into a
-  portrait frame.
-*/
+/* CSS columns: each photograph keeps its own ratio and the columns pack. */
 .grid {
-  columns: 1;
-  column-gap: var(--gutter);
+  list-style: none;
+  padding: 0;
+  columns: 2;
+  column-gap: var(--s-16);
 }
 
 @media (min-width: 640px) {
   .grid {
-    columns: 2;
+    column-gap: var(--gutter);
   }
 }
 
@@ -115,8 +126,7 @@
 
 .item {
   break-inside: avoid;
-  margin-bottom: var(--s-40);
-  display: block;
+  margin-bottom: var(--s-24);
 }
 
 .itemButton {
@@ -127,22 +137,42 @@
   border: 0;
   text-align: left;
   cursor: pointer;
-  color: inherit;
 }
 
 .itemPhoto {
-  width: 100%;
   overflow: hidden;
 }
 
 .itemPhoto img {
-  transition: transform 400ms ease-out;
+  transition: transform 500ms var(--ease-out-expo);
 }
 
-.item:hover .itemPhoto img {
-  transform: scale(1.03);
+@media (hover: hover) {
+  .itemButton:hover .itemPhoto img {
+    transform: scale(1.03);
+  }
+
+  .itemButton:hover .itemName {
+    color: var(--currant);
+  }
 }
 
-.empty {
-  color: var(--stone);
+.itemName {
+  display: block;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gold);
+  font-family: var(--display);
+  font-size: var(--t-17);
+  line-height: 1.25;
+  font-variation-settings: 'SOFT' 80, 'WONK' 0, 'opsz' 24;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color 150ms ease;
+}
+
+@media (min-width: 640px) {
+  .itemName {
+    font-size: var(--t-21);
+  }
 }
