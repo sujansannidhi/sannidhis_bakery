@@ -1,17 +1,17 @@
 {
   "_comment": "Business facts, editable without touching any component. A null value means the fact has not been supplied yet: components omit those rather than inventing a placeholder that could be mistaken for real. Every null here has a matching entry in CONTENT-TODO.md.",
   "name": "Sannidhi's Bakery",
-  "tagline": "Custom cakes, cookies and cake pops, baked to order.",
+  "tagline": "Fresh cream cakes, made by hand in our home kitchen.",
   "kitchen": "home",
   "kitchenNote": "We are a mother-and-son home bakery, baking from our own kitchen as a Texas cottage food operation.",
   "ordering": "inquiry",
-  "pricing": "quotes",
-  "priceLine": "Quoted per order",
+  "pricing": "from",
+  "priceLine": "Quoted per design",
   "fulfilment": {
     "pickup": true,
     "delivery": false,
     "shipping": false,
-    "note": "Pickup only — we are not delivering at this time."
+    "note": "Pickup only in Frisco, TX. We don't deliver."
   },
   "leadTime": {
     "cakes": "4–7 days",
@@ -31,64 +31,83 @@
   "location": {
     "city": "Frisco",
     "state": "TX",
-    "serviceArea": "Frisco and the DFW area"
+    "serviceArea": "Frisco and the DFW area",
+    "pickupArea": "Frisco, TX"
   },
   "hours": "9am–5pm, every day",
   "dietary": [],
-  "deposit": null,
-  "domain": "sannidhis-bakery.vercel.app",
+  "deposit": "No deposit. Half is paid when we confirm your order, half at pickup.",
+  "domain": "sannidhibakery.com",
   "owner": {
     "name": null,
     "nameOnAboutPage": null
   },
   "reviews": [],
-  "servingsGuide": [],
+  "servingsGuide": [
+    {
+      "size": "6\" round",
+      "servings": "8–10"
+    },
+    {
+      "size": "8\" round",
+      "servings": "15–20"
+    },
+    {
+      "size": "10\" round",
+      "servings": "25–30"
+    },
+    {
+      "size": "2-tier (6\" + 8\")",
+      "servings": "30–35"
+    }
+  ],
   "categories": [
     {
       "id": "cakes",
       "name": "Cakes",
-      "line": "Tiered, themed or simple. Designed with you.",
+      "line": "One or two tiers, designed with you.",
       "cover": "gold-leaf-bears"
     },
     {
       "id": "cookies",
       "name": "Cookies",
-      "line": "Thick, soft-centred, baked to order.",
-      "cover": "chocolate-chip-cookies"
+      "line": "Thick, soft in the middle, baked to order.",
+      "cover": "chocolate-chunk-cookies"
     },
     {
       "id": "cake-pops",
       "name": "Cake pops",
-      "line": "Sprinkled or wrapped and tied for favours.",
+      "line": "Dipped, decorated and wrapped for favors.",
       "cover": "sprinkle-cake-pops"
     },
     {
       "id": "strawberries",
       "name": "Chocolate-covered strawberries",
-      "line": "Dipped, drizzled and packed by the tray.",
-      "cover": "chocolate-strawberries"
+      "line": "Dipped and drizzled by the tray.",
+      "cover": "gold-drizzle-strawberries"
+    },
+    {
+      "id": "cupcakes",
+      "name": "Cupcakes",
+      "line": "Swirled with cream, by the dozen.",
+      "cover": "sprinkle-cupcakes"
     }
   ],
   "orderSteps": [
     {
-      "n": "01",
-      "title": "You send the details",
-      "body": "Date, occasion, how many people, and any design you have in mind."
+      "n": "1",
+      "title": "Send your idea",
+      "body": "Tell us the date, the occasion and how many people. Add a photo if you have one."
     },
     {
-      "n": "02",
-      "title": "We confirm design and quote",
-      "body": "We reply with what we can make and what it costs. Nothing is fixed until you say so."
+      "n": "2",
+      "title": "We confirm the design and quote",
+      "body": "We reply with the design and the price. Half is paid when you confirm."
     },
     {
-      "n": "03",
-      "title": "A deposit holds the date",
-      "body": "A deposit reserves your date. We confirm the amount when we send the quote."
-    },
-    {
-      "n": "04",
-      "title": "Pickup",
-      "body": "We agree a time and you collect it. Pickup only for now."
+      "n": "3",
+      "title": "Pick up fresh in Frisco",
+      "body": "We agree a time. You collect your cake and pay the rest."
     }
   ],
   "payment": "Cash or Zelle.",
@@ -101,5 +120,216 @@
     "accreditation": "TXDSHS accreditation licence #9"
   },
   "cottageDisclosure": "This food is made in a home kitchen and is not inspected by the Department of State Health Services or a local health department.",
-  "story": "We are a proud mother-and-son bakery who both love to bake and adore food.\n\nOur story began years ago in our own kitchen. My mom has always been an incredible cook and an even better baker. Growing up, she would make homemade Indian sweets, cupcakes and other treats for my sister and me, and watching her create those desserts sparked my own passion for baking.\n\nMy own baking journey started while I was living in the United Kingdom. I have always had a sweet tooth, so I was constantly looking for new desserts to try and recreate. At a friend's birthday party I tried Eton mess for the first time — such a simple but delicious dessert, which is exactly why I loved it. That was the first thing I decided to make myself, and from that moment baking became more than a hobby. My passion has only grown since we moved to the United States.\n\nWe started this bakery for more than just baking — we wanted to create something meaningful. A portion of our profits goes toward supporting causes that make a positive difference in our community, so every cake you order helps us contribute to something bigger.\n\nWhether you are celebrating a birthday, a wedding, an anniversary or any special occasion, we would be honored to be part of your memories."
+  "story": "We are a proud mother-and-son bakery who both love to bake and adore food.\n\nOur story began years ago in our own kitchen. My mom has always been an incredible cook and an even better baker. Growing up, she would make homemade Indian sweets, cupcakes and other treats for my sister and me, and watching her create those desserts sparked my own passion for baking.\n\nMy own baking journey started while I was living in the United Kingdom. I have always had a sweet tooth, so I was constantly looking for new desserts to try and recreate. At a friend's birthday party I tried Eton mess for the first time — such a simple but delicious dessert, which is exactly why I loved it. That was the first thing I decided to make myself, and from that moment baking became more than a hobby. My passion has only grown since we moved to the United States.\n\nWe started this bakery for more than just baking — we wanted to create something meaningful. A portion of our profits goes toward supporting causes that make a positive difference in our community, so every cake you order helps us contribute to something bigger.\n\nWhether you are celebrating a birthday, a wedding, an anniversary or any special occasion, we would be honored to be part of your memories.",
+  "promise": "Fresh cream cakes, made by hand in our home kitchen.",
+  "paymentTerms": "No deposit. Half is paid when we confirm your order, half at pickup.",
+  "hero": {
+    "headline": "Homemade fresh cream cakes, made for your moment.",
+    "sub": "Baked by a mother and son in Frisco, Texas. One cake at a time, designed around you.",
+    "_posterComment": "The still photo shown in the hero. It is also what shows if the 3D cake model (public/models/cake.glb) is missing or the visitor prefers reduced motion. Use a product id from products.json.",
+    "poster": "red-rose-two-tier"
+  },
+  "home": {
+    "_comment": "Product ids from products.json, in the order they appear on the home page.",
+    "featured": [
+      "gold-leaf-bears",
+      "oh-baby-balloons",
+      "just-engaged",
+      "butterfly-two-tier",
+      "one-piece-birthday",
+      "strawberry-blossom"
+    ],
+    "storyPhoto": "kitchen"
+  },
+  "whyUs": [
+    {
+      "title": "Homemade from scratch",
+      "body": "We bake every cake ourselves, in our own kitchen, for one order at a time."
+    },
+    {
+      "title": "Fresh cream, light and not too sweet",
+      "body": "We whip real fresh cream. It is soft and light, so you can enjoy a second slice."
+    },
+    {
+      "title": "Designed around your theme",
+      "body": "Tell us the occasion, the colors and the idea. We design the cake around it."
+    }
+  ],
+  "occasions": [
+    {
+      "id": "birthdays",
+      "name": "Birthdays",
+      "line": "For every age, plain or themed.",
+      "cover": "butterfly-two-tier"
+    },
+    {
+      "id": "baby",
+      "name": "Baby showers & 1st birthdays",
+      "line": "Soft colors, bears and balloons.",
+      "cover": "oh-baby-balloons"
+    },
+    {
+      "id": "weddings",
+      "name": "Engagements & weddings",
+      "line": "One or two tiers, flowers and gold.",
+      "cover": "just-engaged"
+    },
+    {
+      "id": "kids",
+      "name": "Kids' themes",
+      "line": "Their favorite game, show or sport.",
+      "cover": "match-day"
+    },
+    {
+      "id": "fruit-cream",
+      "name": "Fruit & fresh cream",
+      "line": "Seasonal fruit on soft cream.",
+      "cover": "fresh-fruit-cream"
+    }
+  ],
+  "prices": {
+    "_comment": "Shown as \"starting at\" on the Pricing page, the home page and the request form. `from` is in whole dollars.",
+    "basis": "Prices are for fresh cream with one flavor, one filling and simple theme decoration. We quote the final price for your design.",
+    "maxTiers": 2,
+    "maxTiersNote": "We make two tiers at most.",
+    "sizes": [
+      {
+        "id": "6-round",
+        "size": "6\" round",
+        "serves": "8–10",
+        "from": 65,
+        "tiers": 1
+      },
+      {
+        "id": "8-round",
+        "size": "8\" round",
+        "serves": "15–20",
+        "from": 85,
+        "tiers": 1
+      },
+      {
+        "id": "10-round",
+        "size": "10\" round",
+        "serves": "25–30",
+        "from": 115,
+        "tiers": 1
+      },
+      {
+        "id": "2-tier",
+        "size": "2-tier (6\" + 8\")",
+        "serves": "30–35",
+        "from": 200,
+        "tiers": 2
+      }
+    ],
+    "addOns": [
+      {
+        "name": "Buttercream instead of fresh cream",
+        "price": "+$15 single tier, +$30 two-tier"
+      },
+      {
+        "name": "Premium filling (fresh fruit, rasmalai and others)",
+        "price": "+$10"
+      },
+      {
+        "name": "Topper you bring",
+        "price": "Free"
+      },
+      {
+        "name": "Topper we source for you",
+        "price": "Price varies"
+      }
+    ],
+    "buttercream": {
+      "single": 15,
+      "twoTier": 30
+    },
+    "premiumFilling": 10
+  },
+  "cream": [
+    {
+      "id": "fresh-cream",
+      "name": "Fresh cream",
+      "note": "Included. Light and not too sweet.",
+      "upcharge": null
+    },
+    {
+      "id": "buttercream",
+      "name": "Buttercream",
+      "note": "Firmer and sweeter. +$15 single tier, +$30 two-tier.",
+      "upcharge": "+$15 single tier, +$30 two-tier"
+    }
+  ],
+  "flavors": [
+    "Vanilla",
+    "Chocolate"
+  ],
+  "flavorsNote": "Want something else? Tell us and we will let you know if we can make it.",
+  "fillings": {
+    "included": [
+      "Pineapple",
+      "No filling"
+    ],
+    "premium": [
+      "Fresh fruit",
+      "Rasmalai"
+    ],
+    "premiumPrice": "+$10",
+    "note": "Pineapple and basic fillings are included. Premium fillings are +$10."
+  },
+  "toppers": [
+    {
+      "id": "own",
+      "name": "I'll bring my own",
+      "note": "Free. Drop it off or bring it at pickup."
+    },
+    {
+      "id": "source",
+      "name": "Please source one for me",
+      "note": "Price varies. We tell you the cost with your quote."
+    }
+  ],
+  "ingredients": "Our cakes are made with wheat flour, eggs, milk, cream, butter and sugar. Some designs use nuts, chocolate and food coloring.",
+  "faq": [
+    {
+      "q": "How far ahead should I order?",
+      "a": "Please give us 4 to 7 days. Four days is the minimum. For a busy weekend, ask as early as you can."
+    },
+    {
+      "q": "Do you deliver?",
+      "a": "No. Orders are pickup only in Frisco, TX. We agree a pickup time with you when we confirm your order."
+    },
+    {
+      "q": "How do I pay?",
+      "a": "There is no deposit. Half is paid when we confirm your order, and half at pickup. We take cash or Zelle."
+    },
+    {
+      "q": "How much does a cake cost?",
+      "a": "Fresh cream cakes start at $65 for a 6\" round, $85 for an 8\", $115 for a 10\" and $200 for two tiers. The final price depends on your design, and we quote it before you commit."
+    },
+    {
+      "q": "How do I look after a fresh cream cake?",
+      "a": "Keep it in the refrigerator until your event. Take it out 15 to 20 minutes before serving so it is soft, but still cool."
+    },
+    {
+      "q": "Can I use my own topper?",
+      "a": "Yes, and it is free. Bring it when you pick up, or drop it off before. If you would like us to source one, tell us and we will add the cost to your quote. The price varies."
+    },
+    {
+      "q": "Do your cakes contain allergens?",
+      "a": "Yes. We bake in a home kitchen with wheat, eggs, milk and cream, and some designs use nuts and chocolate. We cannot make an allergen-free cake. Please tell us about any allergy when you request your cake."
+    },
+    {
+      "q": "How many tiers can you make?",
+      "a": "One or two. Two tiers is our maximum, and it serves 30 to 35 people."
+    },
+    {
+      "q": "What flavors and fillings do you offer?",
+      "a": "Vanilla and chocolate sponge, with pineapple filling or no filling included. Premium fillings like fresh fruit or rasmalai are +$10. If you want another flavor, ask us."
+    },
+    {
+      "q": "Fresh cream or buttercream?",
+      "a": "Fresh cream is what we love and it is included in the price. Buttercream is firmer and holds sharp detail well. It is +$15 for a single tier and +$30 for two tiers."
+    }
+  ]
 }

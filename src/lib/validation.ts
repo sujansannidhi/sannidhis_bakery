@@ -48,6 +48,13 @@ export const enquirySchema = z.object({
   Servings: trimmed(40).optional().or(z.literal('')),
   Category: trimmed(60).optional().or(z.literal('')),
 
+  // The cake itself. Sent only when the request is for a cake.
+  Size: trimmed(80).optional().or(z.literal('')),
+  Flavor: trimmed(160).optional().or(z.literal('')),
+  Filling: trimmed(160).optional().or(z.literal('')),
+  Cream: trimmed(80).optional().or(z.literal('')),
+  Topper: trimmed(120).optional().or(z.literal('')),
+
   'What you would like': trimmed(4000).min(
     1,
     'Tell us roughly what you are after.'

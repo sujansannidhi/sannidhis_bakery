@@ -59,9 +59,9 @@ export const DEFAULT_DESIGN: CakeDesign = {
 /* ── Option lists (drive the UI and the summary) ──────────────────────────── */
 
 export const DIAMETERS: { value: Diameter; label: string; serves: string }[] = [
-  { value: 6, label: '6 inch', serves: 'serves ~8' },
-  { value: 8, label: '8 inch', serves: 'serves ~12' },
-  { value: 10, label: '10 inch', serves: 'serves ~20' },
+  { value: 6, label: '6 inch', serves: 'serves 8–10' },
+  { value: 8, label: '8 inch', serves: 'serves 15–20' },
+  { value: 10, label: '10 inch', serves: 'serves 25–30' },
 ]
 
 /**

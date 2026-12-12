@@ -31,7 +31,7 @@ export type ProductInput = {
 }
 
 /** Every public page that renders products. */
-const PUBLIC_PATHS = ['/', '/menu', '/about', '/custom-orders']
+const PUBLIC_PATHS = ['/', '/gallery', '/pricing', '/about', '/custom-orders']
 
 /**
  * Two invalidations, because they clear different things.

@@ -48,6 +48,8 @@ export type Product = {
   id: string
   name: string
   category: string
+  /** Occasion ids from site.json → occasions. Optional: older records have none. */
+  occasions?: string[]
   blurb: string
   alt: string
   featured: boolean
@@ -78,9 +80,11 @@ async function fetchProducts(): Promise<Product[]> {
   try {
     const snapshot = await db().collection('products').get()
     if (snapshot.empty) return seedProductList()
-    return snapshot.docs
-      .map((doc) => ({ id: doc.id, ...doc.data() }) as Product)
-      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    return withSeedOccasions(
+      snapshot.docs
+        .map((doc) => ({ id: doc.id, ...doc.data() }) as Product)
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    )
   } catch (error) {
     console.error('[content] products read failed, using committed seed:', message(error))
     return seedProductList()
@@ -189,12 +193,28 @@ function seedProductList(): Product[] {
     id: p.id,
     name: p.name,
     category: p.category,
+    occasions: p.occasions ?? [],
     blurb: p.blurb,
     alt: p.alt,
     featured: p.featured,
     order: index,
     image: legacyImage(p),
   }))
+}
+
+/**
+ * Occasion tags were added after the products moved into Firestore, so stored
+ * records do not carry them. Until a product has its own, it borrows the tags
+ * from the committed seed entry with the same id. A product the owner added
+ * through the admin simply has none and shows under "All".
+ */
+function withSeedOccasions(list: Product[]): Product[] {
+  const seed = new Map(
+    (seedProducts.products as SeedProduct[]).map((p) => [p.id, p.occasions ?? []])
+  )
+  return list.map((p) =>
+    p.occasions ? p : { ...p, occasions: seed.get(p.id) ?? [] }
+  )
 }
 
 function seedCategoryList(): Category[] {
@@ -211,6 +231,7 @@ type SeedProduct = {
   id: string
   name: string
   category: string
+  occasions?: string[]
   blurb: string
   alt: string
   featured: boolean

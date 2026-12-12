@@ -19,9 +19,52 @@ export type ServingRow = {
   servings: string
 }
 
+export type PriceSize = {
+  id: string
+  size: string
+  serves: string
+  /** Whole dollars. Always shown as "starting at". */
+  from: number
+  tiers: number
+}
+
+export type FaqItem = { q: string; a: string }
+
+export type Occasion = { id: string; name: string; line: string; cover: string }
+
 export type Site = {
   name: string
   tagline: string
+  /** The one line that appears on every page. */
+  promise: string
+  hero: { headline: string; sub: string; poster: string }
+  home: { featured: string[]; storyPhoto: string }
+  whyUs: { title: string; body: string }[]
+  occasions: Occasion[]
+  prices: {
+    basis: string
+    maxTiers: number
+    maxTiersNote: string
+    sizes: PriceSize[]
+    addOns: { name: string; price: string }[]
+    /** Whole dollars added for buttercream instead of fresh cream. */
+    buttercream: { single: number; twoTier: number }
+    /** Whole dollars added for a premium filling. */
+    premiumFilling: number
+  }
+  cream: { id: string; name: string; note: string; upcharge: string | null }[]
+  flavors: string[]
+  flavorsNote: string
+  fillings: {
+    included: string[]
+    premium: string[]
+    premiumPrice: string
+    note: string
+  }
+  toppers: { id: string; name: string; note: string }[]
+  paymentTerms: string
+  ingredients: string
+  faq: FaqItem[]
   kitchen: 'home' | 'commercial' | 'retail'
   kitchenNote: string
   ordering: string
@@ -51,6 +94,7 @@ export type Site = {
     city: string | null
     state: string
     serviceArea: string | null
+    pickupArea: string | null
   }
   hours: string | null
   payment: string | null
@@ -85,6 +129,11 @@ export function serviceArea(): string | null {
     site.location.serviceArea ??
     (site.location.city ? `${site.location.city}, ${site.location.state}` : null)
   )
+}
+
+/** "$65". Prices are whole dollars and always read as "starting at". */
+export function dollars(amount: number): string {
+  return `$${amount}`
 }
 
 export function telHref(phone: string): string {
