@@ -38,10 +38,7 @@
 }
 
 .previewNote {
-  font-family: var(--mono);
   font-size: var(--t-13);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--stone);
   margin: 0;
   text-align: center;
@@ -65,10 +62,8 @@
 }
 
 .groupLabel {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: var(--t-15);
+  font-weight: 500;
   color: var(--ink);
   padding: 0;
 }
@@ -106,7 +101,6 @@
 }
 
 .choiceSub {
-  font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.04em;
   opacity: 0.75;

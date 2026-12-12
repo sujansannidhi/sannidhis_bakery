@@ -8,70 +8,81 @@
 
 @media (min-width: 1000px) {
   .layout {
-    grid-template-columns: 5fr 6fr;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
     gap: var(--s-104);
     align-items: start;
   }
 }
 
+.formColumn {
+  min-width: 0;
+}
+
 .aside {
   display: flex;
   flex-direction: column;
-  gap: var(--s-40);
+  gap: var(--s-24);
 }
 
 @media (min-width: 1000px) {
   .aside {
     position: sticky;
-    top: 104px;
+    top: calc(var(--header-h) + 24px);
   }
 }
 
-.facts {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-24);
-  padding: var(--s-24);
-  background: var(--shelf);
-}
-
-.fact {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.factLabel {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  /* --stone fails 4.5:1 on --shelf — labels on this ground are --ink. */
-  color: var(--ink);
-}
-
-.factValue {
-  font-size: var(--t-15);
-  color: var(--ink);
-  margin: 0;
-}
-
-.factPending {
-  font-size: var(--t-15);
-  color: var(--ink);
-  font-style: italic;
-  margin: 0;
-}
-
-/* Three photographs so people can see what they are actually getting. */
+/* Three photographs so people can see what they are asking for. */
 .proof {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--s-8);
 }
 
-.proof picture {
-  width: 100%;
+.facts {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-8) var(--s-24);
+  background: var(--shelf);
+  border-top: 1px solid var(--gold);
+}
+
+.fact {
+  padding-block: var(--s-16);
+}
+
+.fact + .fact {
+  border-top: 1px solid var(--hairline);
+}
+
+.fact dt {
+  font-size: var(--t-15);
+  font-weight: 500;
+  color: var(--currant);
+  margin-bottom: 2px;
+}
+
+.fact dd {
+  margin: 0;
+  font-size: var(--t-15);
+  line-height: 1.5;
+}
+
+.priceList {
+  list-style: none;
+  padding: 0;
+  margin-block: 4px 8px;
+}
+
+.priceList li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-16);
+  padding-block: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.factNote {
+  color: var(--stone);
 }
 
 /* ── Form ────────────────────────────────────────────────────────────────── */
@@ -79,141 +90,278 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--s-40);
+  gap: var(--s-64);
 }
 
 .fieldset {
   border: 0;
   padding: 0;
   margin: 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--s-24);
 }
 
 .legend {
-  font-family: var(--display);
-  font-size: var(--t-27);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  font-variation-settings: 'SOFT' 80, 'WONK' 0, 'opsz' 36;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
   padding: 0 0 var(--s-16);
   margin-bottom: var(--s-8);
-  width: 100%;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--gold);
+  font-family: var(--display);
+  font-size: var(--t-36);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'SOFT' 80, 'WONK' 0, 'opsz' 48;
+}
+
+.legendStep {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  font-family: var(--body);
+  font-size: var(--t-15);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--currant);
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--s-8);
+  gap: 6px;
 }
 
 .label {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  padding: 0;
+  font-size: var(--t-17);
+  font-weight: 500;
   color: var(--ink);
+}
+
+.optional {
+  font-weight: 400;
+  font-size: var(--t-15);
+  color: var(--stone);
 }
 
 .hint {
   font-size: var(--t-15);
+  line-height: 1.45;
   color: var(--stone);
-  margin-top: -4px;
 }
 
 .field input,
 .field select,
 .field textarea {
   width: 100%;
-  min-height: 44px;
-  padding: 10px var(--s-16);
-  background: var(--paper);
+  min-height: 52px;
+  margin-top: 2px;
+  padding: 12px var(--s-16);
+  background: #fff;
   border: 1px solid var(--hairline-strong);
-  border-radius: 2px;
-  font-family: var(--body);
+  border-radius: var(--r-control);
+  /* 17px: anything under 16px makes iOS Safari zoom the page on focus. */
   font-size: var(--t-17);
   color: var(--ink);
   transition: border-color 150ms ease;
 }
 
+.field select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%236e1f32' stroke-width='1.6'%3E%3Cpath d='M1 1.5l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
 .field textarea {
   resize: vertical;
   line-height: 1.5;
-  padding-block: var(--s-16);
 }
 
 .field input:hover,
 .field select:hover,
 .field textarea:hover {
-  border-color: var(--ink);
+  border-color: var(--currant);
 }
 
 .field input[aria-invalid='true'],
 .field textarea[aria-invalid='true'] {
   border-color: var(--currant);
-  border-width: 2px;
+  box-shadow: inset 0 0 0 1px var(--currant);
 }
 
 .error {
   font-size: var(--t-15);
+  font-weight: 500;
   color: var(--currant);
 }
 
-.warning {
-  padding: var(--s-16);
+/* ── Choice cards ────────────────────────────────────────────────────────── */
+
+.choice {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.choiceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-8);
+  margin-top: 4px;
+}
+
+@media (min-width: 640px) {
+  .choiceGrid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+.choiceCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 60px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-control);
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.choiceCard:hover {
+  border-color: var(--currant);
+}
+
+/* The real radio stays in the document, focusable and clickable, covering the
+   whole card. Only its drawing is replaced. */
+.choiceCard input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choiceCard:has(input:checked) {
+  background: var(--currant);
+  border-color: var(--currant);
+  box-shadow: inset 0 0 0 3px var(--currant), inset 0 0 0 4px var(--gold-soft);
+}
+
+.choiceCard:has(input:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(42, 33, 29, 0.85);
+}
+
+.choiceTitle {
+  font-size: var(--t-15);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.choiceNote {
+  font-size: var(--t-13);
+  line-height: 1.3;
+  color: var(--stone);
+}
+
+.choiceCard:has(input:checked) .choiceTitle {
+  color: var(--paper);
+}
+
+.choiceCard:has(input:checked) .choiceNote {
+  color: var(--paper-soft);
+}
+
+.estimate {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s-16) var(--s-24);
   background: var(--shelf);
-  border-left: 2px solid var(--gold);
+  border-left: 1px solid var(--gold);
+  font-size: var(--t-15);
+  max-width: none;
+}
+
+/* ── Messages ────────────────────────────────────────────────────────────── */
+
+.warning,
+.failure,
+.startedFrom {
+  padding: var(--s-16);
   font-size: var(--t-15);
   color: var(--ink);
-  margin: 0;
   max-width: none;
+}
+
+.warning {
+  background: var(--shelf);
+  border-left: 2px solid var(--gold);
 }
 
 .failure {
-  padding: var(--s-16);
   border-left: 2px solid var(--currant);
   background: var(--sugar);
-  color: var(--ink);
-  font-size: var(--t-15);
-  margin: 0;
-  max-width: none;
 }
 
 .startedFrom {
-  padding: var(--s-16);
   background: var(--shelf);
-  font-size: var(--t-15);
-  color: var(--ink);
-  margin: 0;
-  max-width: none;
+  border-top: 1px solid var(--gold);
+  margin-bottom: calc(var(--s-24) * -1);
 }
 
-.uploadNote {
-  font-size: var(--t-15);
-  color: var(--stone);
-  margin: 0;
+.terms {
+  padding: var(--s-24);
+  background: var(--currant);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+  box-shadow: inset 0 0 0 5px var(--currant), inset 0 0 0 6px var(--gold-soft);
+  margin-bottom: calc(var(--s-24) * -1);
+}
+
+.terms strong {
+  font-weight: 500;
 }
 
 .submit {
-  align-self: flex-start;
-  min-height: 52px;
-  padding-inline: var(--s-40);
+  align-self: stretch;
+  margin-bottom: calc(var(--s-40) * -1);
 }
 
-.submit:disabled {
-  opacity: 0.6;
-  cursor: progress;
+@media (min-width: 640px) {
+  .submit {
+    align-self: flex-start;
+  }
 }
 
 .smallprint {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: var(--t-15);
   color: var(--stone);
-  margin: 0;
   max-width: none;
 }
 
@@ -234,56 +382,61 @@
   flex-direction: column;
   gap: var(--s-16);
   align-items: flex-start;
-  padding: var(--s-40);
+  padding: var(--s-40) var(--s-24);
   background: var(--shelf);
-}
-
-.successRule {
-  display: block;
-  width: 88px;
-  height: 1px;
-  background: var(--gold);
+  border-top: 1px solid var(--gold);
 }
 
 .successTitle {
   font-size: var(--t-36);
-  margin: 0;
-}
-
-.success p {
-  color: var(--ink);
-  margin: 0;
 }
 
 .successNote {
   font-size: var(--t-15);
-  color: var(--ink);
 }
 
-/* ── Cake designer wrapper ───────────────────────────────────────────────── */
+/* ── Cake sketch ─────────────────────────────────────────────────────────── */
 
-.designerWrap {
+.designer {
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-control);
+  background: #fff;
+}
+
+.designerSummary {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--s-16);
+  min-height: 56px;
+  padding-inline: var(--s-16);
+  cursor: pointer;
+  font-weight: 500;
+  list-style: none;
 }
 
-.designerHead {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.designerSummary::-webkit-details-marker {
+  display: none;
 }
 
-.designerTitle {
-  font-size: var(--t-21);
-  margin: 0;
+.designerSummary span {
+  font-weight: 400;
+  font-size: var(--t-15);
+  color: var(--stone);
+}
+
+.designer[open] .designerSummary {
+  border-bottom: 1px solid var(--hairline);
 }
 
 .designerIntro {
+  padding: var(--s-16) var(--s-16) 0;
   font-size: var(--t-15);
   color: var(--stone);
-  margin: 0;
-  max-width: 52ch;
+}
+
+.designer > :last-child {
+  padding: var(--s-16);
 }
 
 /* ── Inspiration upload ──────────────────────────────────────────────────── */
@@ -291,19 +444,17 @@
 .upload {
   display: flex;
   flex-direction: column;
-  gap: var(--s-8);
+  gap: 6px;
   align-items: flex-start;
-  padding: var(--s-16);
+  padding: var(--s-24);
   background: var(--shelf);
-  border-radius: 2px;
+  border: 1px dashed var(--gold);
+  border-radius: var(--r-control);
 }
 
 .uploadLabel {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink);
+  font-size: var(--t-17);
+  font-weight: 500;
 }
 
 .uploadHint {
@@ -314,19 +465,22 @@
 .uploadButton {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
+  margin-top: var(--s-8);
   padding-inline: var(--s-24);
-  background: var(--paper);
-  border: 1px solid var(--hairline-strong);
-  border-radius: 2px;
+  background: #fff;
+  border: 1px solid var(--currant);
+  border-radius: var(--r-control);
   cursor: pointer;
   font-size: var(--t-15);
-  color: var(--ink);
-  transition: border-color 150ms ease;
+  font-weight: 500;
+  color: var(--currant);
+  transition: background 150ms ease, color 150ms ease;
 }
 
 .uploadButton:hover {
-  border-color: var(--ink);
+  background: var(--currant);
+  color: var(--paper);
 }
 
 .upload input:focus-visible + .uploadButton {
@@ -343,4 +497,5 @@
 
 .uploadError {
   color: var(--currant);
+  font-weight: 500;
 }

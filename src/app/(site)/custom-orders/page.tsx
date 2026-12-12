@@ -1,127 +1,111 @@
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
+import { Suspense, type ReactElement } from 'react'
 import { OrderForm } from './OrderForm'
+import { PageHead } from '@/components/PageHead'
 import { Photo } from '@/components/Photo'
-import { site, serviceArea } from '@/lib/site'
-import { byId, categories, products } from '@/lib/products'
+import { site, dollars } from '@/lib/site'
+import { byIdOrNull, categories, products } from '@/lib/products'
 import styles from './order.module.css'
 
 export const metadata: Metadata = {
-  title: 'Start a custom order',
+  title: 'Request a cake',
   description:
-    'Tell us the date, the occasion and roughly what you would like. We reply with a design and a quote before anything is booked.',
+    'Request a custom fresh cream cake in Frisco, TX. Tell us the date, the occasion and your idea, and we reply with a design and a quote. Pickup only.',
+  alternates: { canonical: '/custom-orders' },
 }
 
 /**
- * Three photographs so people can see what they are actually enquiring about.
- *
- * These are the one place on the site with an imposed ratio — a ragged row of
- * three thumbnails in a narrow sidebar reads as broken rather than deliberate.
- * Because the ratio is fixed, each one carries an explicit focal point so the
- * square never crops through the part of the cake that matters.
+ * Three photographs so people can see what they are asking for. Fixed to a
+ * square here, so each carries a focal point that keeps the cake in frame.
  */
 const PROOF = [
-  { id: 'butterfly-two-tier', focal: 'center 30%' },
+  { id: 'oh-baby-balloons', focal: 'center 45%' },
+  { id: 'just-engaged', focal: 'center 40%' },
   { id: 'match-day', focal: 'center 38%' },
-  { id: 'ruffle-and-bloom', focal: 'center 42%' },
 ]
 
-export default async function CustomOrdersPage() {
-  const area = serviceArea()
-  const proof = await Promise.all(
-    PROOF.map(async ({ id, focal }) => ({ product: await byId(id), focal }))
-  )
-  const [allProducts, allCategories] = await Promise.all([
+export default async function RequestPage(): Promise<ReactElement> {
+  const [allProducts, allCategories, proof] = await Promise.all([
     products(),
     categories(),
+    Promise.all(
+      PROOF.map(async ({ id, focal }) => ({ product: await byIdOrNull(id), focal }))
+    ),
   ])
 
   return (
-    <section className="section">
-      <div className="container">
-        <div className={styles.sectionHead} style={{ marginBottom: '2.5rem' }}>
-          <h1>Start a custom order</h1>
-          <p>
-            This takes about two minutes. Nothing is booked by sending it — we
-            reply with what we can make and what it would cost, and you decide
-            from there.
-          </p>
-        </div>
+    <>
+      <PageHead title="Request a cake">
+        <p>
+          Tell us about your moment. This takes about two minutes, and nothing
+          is booked by sending it. We reply with a design and a price first.
+        </p>
+      </PageHead>
 
-        <div className={styles.layout}>
-          <aside className={styles.aside}>
-            <div className={styles.proof}>
-              {proof.map(({ product, focal }) => (
-                <Photo
-                  key={product.id}
-                  image={product.image}
-                  alt={product.alt}
-                  sizes="(min-width: 1000px) 15vw, 30vw"
-                  ratio={1}
-                  focal={focal}
-                />
-              ))}
+      <section className="section">
+        <div className="container">
+          <div className={styles.layout}>
+            <div className={styles.formColumn}>
+              <Suspense fallback={null}>
+                <OrderForm products={allProducts} categories={allCategories} />
+              </Suspense>
             </div>
 
-            <div className={styles.facts}>
-              <div className={styles.fact}>
-                <span className={styles.factLabel}>Lead time</span>
-                {/* TODO(owner): src/content/site.json → leadTime */}
-                {site.leadTime.summary ? (
-                  <p className={styles.factValue}>{site.leadTime.summary}</p>
-                ) : (
-                  <p className={styles.factPending}>
-                    To be confirmed — send your date and we will tell you
-                    straight away whether it is doable.
-                  </p>
+            <aside className={styles.aside} aria-label="Good to know">
+              <div className={styles.proof}>
+                {proof.map(
+                  ({ product, focal }) =>
+                    product && (
+                      <Photo
+                        key={product.id}
+                        image={product.image}
+                        alt={product.alt}
+                        sizes="(min-width: 1000px) 12vw, 30vw"
+                        ratio={1}
+                        focal={focal}
+                      />
+                    )
                 )}
               </div>
 
-              <div className={styles.fact}>
-                <span className={styles.factLabel}>Deposit</span>
-                {/* TODO(owner): src/content/site.json → deposit */}
-                {site.deposit ? (
-                  <p className={styles.factValue}>{site.deposit}</p>
-                ) : (
-                  <p className={styles.factPending}>
-                    A deposit reserves your date. We confirm the amount with your
-                    quote.
-                  </p>
-                )}
-              </div>
-
-              <div className={styles.fact}>
-                <span className={styles.factLabel}>Collection</span>
-                <p className={styles.factValue}>
-                  {site.fulfilment.note}
-                  {area ? ` Pickup in ${area}.` : ''}
-                </p>
-              </div>
-
-              {site.payment && (
+              <dl className={styles.facts}>
                 <div className={styles.fact}>
-                  <span className={styles.factLabel}>Payment</span>
-                  <p className={styles.factValue}>{site.payment}</p>
+                  <dt>Pickup</dt>
+                  <dd>{site.fulfilment.note}</dd>
                 </div>
-              )}
-
-              <div className={styles.fact}>
-                <span className={styles.factLabel}>Pricing</span>
-                <p className={styles.factValue}>
-                  Every order is quoted. Prices depend on size, design and how
-                  much work the decoration takes.
-                </p>
-              </div>
-            </div>
-          </aside>
-
-          <div>
-            <Suspense fallback={null}>
-              <OrderForm products={allProducts} categories={allCategories} />
-            </Suspense>
+                <div className={styles.fact}>
+                  <dt>Payment</dt>
+                  <dd>
+                    {site.paymentTerms} {site.payment}
+                  </dd>
+                </div>
+                <div className={styles.fact}>
+                  <dt>Notice</dt>
+                  <dd>
+                    Please order {site.leadTime.cakes} ahead.
+                    {site.leadTime.minDays !== null &&
+                      ` ${site.leadTime.minDays} days is the minimum.`}
+                  </dd>
+                </div>
+                <div className={styles.fact}>
+                  <dt>Starting at</dt>
+                  <dd>
+                    <ul className={styles.priceList}>
+                      {site.prices.sizes.map((size) => (
+                        <li key={size.id}>
+                          <span>{size.size}</span>
+                          <span>{dollars(size.from)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <span className={styles.factNote}>{site.prices.maxTiersNote}</span>
+                  </dd>
+                </div>
+              </dl>
+            </aside>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

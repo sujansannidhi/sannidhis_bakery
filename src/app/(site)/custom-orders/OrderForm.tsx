@@ -1,9 +1,9 @@
 'use client'
 
-import { useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent, type ReactElement, type ReactNode } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { submitOrder } from '@/lib/submit-order'
-import { site } from '@/lib/site'
+import { site, dollars } from '@/lib/site'
 import type { Category, Product } from '@/lib/content'
 import {
   DEFAULT_DESIGN,
@@ -21,15 +21,17 @@ type Errors = Record<string, string>
 const OCCASIONS = [
   'Birthday',
   'Baby shower',
-  'Wedding or engagement',
+  '1st birthday',
+  'Engagement',
+  'Wedding',
   'Anniversary',
   'Graduation',
   'Religious or cultural celebration',
-  'Just because',
   'Something else',
 ]
 
-const BUDGETS = ['Under $50', '$50–$100', '$100–$200', '$200+', 'Not sure yet']
+const OTHER = 'Other'
+const NOT_SURE = 'Not sure yet'
 
 function todayISO(): string {
   const d = new Date()
@@ -45,16 +47,27 @@ function daysUntil(dateStr: string): number {
   return Math.round((target.getTime() - now.getTime()) / 86_400_000)
 }
 
+/**
+ * The request form.
+ *
+ * Field names are the keys the server validates and the labels the owner reads
+ * in the notification email, so they are plain words ("Event date", "Cream")
+ * rather than code names. The cake questions (size, flavor, filling, cream,
+ * topper) only appear when the request is for a cake.
+ */
 export function OrderForm({
   products,
   categories,
 }: {
   products: Product[]
   categories: Category[]
-}) {
+}): ReactElement {
   const params = useSearchParams()
-  const requested = params.get('product')
-  const requestedProduct = products.find((p) => p.id === requested)
+  const requestedProduct = products.find((p) => p.id === params.get('product'))
+
+  const cakeCategory = categories.find((c) => c.id === 'cakes')?.name ?? 'Cakes'
+  const startCategory =
+    categories.find((c) => c.id === requestedProduct?.category)?.name ?? cakeCategory
 
   const [errors, setErrors] = useState<Errors>({})
   const [sending, setSending] = useState(false)
@@ -62,15 +75,17 @@ export function OrderForm({
   const [failure, setFailure] = useState<string | null>(null)
   const [eventDate, setEventDate] = useState('')
 
-  // Controlled so the cake designer can appear when a cake is chosen. Seeded
-  // from the product they arrived via, if any.
-  const [category, setCategory] = useState(requestedProduct?.category ?? '')
+  const [category, setCategory] = useState(startCategory)
+  const [size, setSize] = useState('')
+  const [flavor, setFlavor] = useState('')
+  const [filling, setFilling] = useState('')
+  const [cream, setCream] = useState(site.cream[0]?.name ?? 'Fresh cream')
+  const [topper, setTopper] = useState('')
+
   const [design, setDesign] = useState<CakeDesign>(DEFAULT_DESIGN)
   const exportRef = useRef<HTMLDivElement | null>(null)
 
-  // The chosen category is a display name ("Cakes"); the product record carries
-  // an id ("cakes"). Match on either so the designer shows for both paths.
-  const isCake = /cake(?!\s*pop)/i.test(category) && !/cake\s*pop/i.test(category)
+  const isCake = category === cakeCategory
 
   const [inspirationUrl, setInspirationUrl] = useState<string | null>(null)
   const [uploading, setUploading] = useState(false)
@@ -78,7 +93,18 @@ export function OrderForm({
 
   const minDays = site.leadTime.minDays
   const tooSoon =
-    minDays !== null && eventDate !== '' && daysUntil(eventDate) < minDays
+    minDays !== null && eventDate !== '' && daysUntil(eventDate) >= 0 && daysUntil(eventDate) < minDays
+
+  // The running "starting at" line under the cake questions. A guide, not a
+  // quote: the final price is always confirmed by the bakers.
+  const chosenSize = site.prices.sizes.find((s) => s.size === size)
+  const buttercream = cream === site.cream[1]?.name
+  const extra =
+    chosenSize && buttercream
+      ? chosenSize.tiers > 1
+        ? site.prices.buttercream.twoTier
+        : site.prices.buttercream.single
+      : 0
 
   async function uploadFile(file: File, kind: 'photo' | 'design'): Promise<string | null> {
     const shrunk = await downscale(file)
@@ -91,7 +117,7 @@ export function OrderForm({
     return result.url as string
   }
 
-  async function onInspirationChange(file: File) {
+  async function onInspirationChange(file: File): Promise<void> {
     setUploading(true)
     setUploadError(null)
     try {
@@ -103,13 +129,13 @@ export function OrderForm({
     }
   }
 
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>): Promise<void> {
     e.preventDefault()
     setFailure(null)
 
     const form = e.currentTarget
     const data = new FormData(form)
-    const value = (k: string) => String(data.get(k) ?? '').trim()
+    const value = (k: string): string => String(data.get(k) ?? '').trim()
 
     // Honeypot. A real person never fills this; bots fill everything.
     if (value('_gotcha')) {
@@ -118,36 +144,54 @@ export function OrderForm({
     }
 
     const found: Errors = {}
-    if (!value('Name')) found.Name = 'Please tell us your name.'
-    if (!value('Email')) {
-      found.Email = 'We need an email address to reply to.'
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('Email'))) {
-      found.Email = 'That email address does not look right.'
-    }
     if (!value('Event date')) {
       found['Event date'] = 'When is it for?'
     } else if (daysUntil(value('Event date')) < 0) {
       found['Event date'] = 'That date has already passed.'
     }
     if (!value('What you would like')) {
-      found['What you would like'] = 'Tell us roughly what you are after.'
+      found['What you would like'] = 'Tell us a little about the design you have in mind.'
+    }
+    if (!value('Name')) found.Name = 'Please tell us your name.'
+    if (!value('Email')) {
+      found.Email = 'We need an email address to reply to.'
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('Email'))) {
+      found.Email = 'That email address does not look right.'
     }
 
     setErrors(found)
     if (Object.keys(found).length > 0) {
-      const first = form.querySelector<HTMLElement>(`[data-field="${Object.keys(found)[0]}"]`)
-      first?.focus()
+      form.querySelector<HTMLElement>(`[data-field="${Object.keys(found)[0]}"]`)?.focus()
       return
     }
 
     setSending(true)
-    const payload: Record<string, string> = {}
-    data.forEach((v, k) => {
-      if (k !== '_gotcha') payload[k] = String(v)
-    })
+
+    const payload: Record<string, string> = {
+      Name: value('Name'),
+      Email: value('Email'),
+      Phone: value('Phone'),
+      'Event date': value('Event date'),
+      Occasion: value('Occasion'),
+      Servings: value('Servings'),
+      Category: category,
+      'What you would like': value('What you would like'),
+      Dietary: value('Dietary'),
+    }
+
+    if (isCake) {
+      const other = (choice: string, detail: string): string =>
+        choice === OTHER ? `Other: ${detail || 'not said'}` : choice
+      payload.Size = size
+      payload.Flavor = other(flavor, value('Flavor detail'))
+      payload.Filling = other(filling, value('Filling detail'))
+      payload.Cream = cream
+      payload.Topper = topper
+    }
+
     if (requestedProduct) payload['Started from'] = requestedProduct.name
 
-    // If they designed a cake, rasterise it and attach the summary + spec.
+    // If they sketched a cake, rasterise it and attach the summary + spec.
     if (isCake && isDesigned(design)) {
       payload['Cake design'] = summarise(design)
       payload.cakeDesign = JSON.stringify(design)
@@ -159,10 +203,9 @@ export function OrderForm({
           const url = await uploadFile(new File([blob], 'design.png', { type: 'image/png' }), 'design')
           if (url) payload.cakeDesignImageUrl = url
         }
-      } catch (e) {
-        // A failed picture must not lose the enquiry — the summary still rides
-        // along, and the owner still gets everything else.
-        console.warn('[cake] could not attach design image:', e)
+      } catch {
+        // A failed picture must not lose the request: the written summary
+        // still rides along, and the owner still gets everything else.
       }
     }
 
@@ -180,9 +223,8 @@ export function OrderForm({
     // specific field, show it against that field rather than as a vague banner.
     if (result.errors && Object.keys(result.errors).length > 0) {
       setErrors(result.errors)
-      const firstField = Object.keys(result.errors)[0]
       form
-        .querySelector<HTMLElement>(`[data-field="${firstField}"]`)
+        .querySelector<HTMLElement>(`[data-field="${Object.keys(result.errors)[0]}"]`)
         ?.focus()
     }
     setFailure(result.message)
@@ -190,21 +232,24 @@ export function OrderForm({
 
   if (sent) {
     return (
-      <div className={styles.success} role="status">
-        <span className={styles.successRule} aria-hidden="true" />
-        <h2 className={styles.successTitle}>That&rsquo;s with us.</h2>
+      <div className={styles.success} role="status" tabIndex={-1}>
+        <span className="ornament" aria-hidden="true">
+          <span />
+        </span>
+        <h2 className={styles.successTitle}>Thank you. Your request is with us.</h2>
         <p>
-          We read every enquiry ourselves, so it will be a person replying and
-          not an automatic message. Expect to hear back within a couple of days
-          with what we can make and what it would cost.
+          We read every request ourselves, so a person will reply, usually
+          within a couple of days, with a design and a price.
+        </p>
+        <p>
+          Nothing is booked until you say yes. {site.paymentTerms}
         </p>
         <p className={styles.successNote}>
-          Nothing is booked until we have both agreed the design and the date.
-          If your event is soon, message us on{' '}
+          Is your event soon? Message us on{' '}
           <a href={site.contact.instagramUrl} target="_blank" rel="noopener noreferrer">
             Instagram
           </a>{' '}
-          as well so it is not sitting in an inbox.
+          too, so we see it right away.
         </p>
       </div>
     )
@@ -214,66 +259,29 @@ export function OrderForm({
     <form className={styles.form} onSubmit={onSubmit} noValidate>
       {requestedProduct && (
         <p className={styles.startedFrom}>
-          Starting from <strong>{requestedProduct.name}</strong>. Tell us what to
-          change.
+          Starting from <strong>{requestedProduct.name}</strong>. Tell us what
+          you would keep and what you would change.
         </p>
       )}
 
-      {/* Honeypot — visually hidden, never announced, never focusable. */}
+      {/* Honeypot: off screen, never announced, never focusable. */}
       <div className={styles.honeypot} aria-hidden="true">
         <label htmlFor="_gotcha">Leave this empty</label>
         <input type="text" id="_gotcha" name="_gotcha" tabIndex={-1} autoComplete="off" />
       </div>
 
+      {/* ── 1. The event ─────────────────────────────────────────────────── */}
       <fieldset className={styles.fieldset}>
-        <legend className={styles.legend}>You</legend>
-
-        <Field id="Name" label="Name" error={errors.Name} required>
-          <input
-            type="text"
-            id="Name"
-            name="Name"
-            data-field="Name"
-            autoComplete="name"
-            required
-            aria-invalid={Boolean(errors.Name)}
-            aria-describedby={errors.Name ? 'Name-error' : undefined}
-          />
-        </Field>
-
-        <Field id="Email" label="Email" error={errors.Email} required>
-          <input
-            type="email"
-            id="Email"
-            name="Email"
-            data-field="Email"
-            autoComplete="email"
-            required
-            aria-invalid={Boolean(errors.Email)}
-            aria-describedby={errors.Email ? 'Email-error' : undefined}
-          />
-        </Field>
-
-        <Field id="Phone" label="Phone" hint="Optional, but faster if we have a question">
-          <input
-            type="tel"
-            id="Phone"
-            name="Phone"
-            data-field="Phone"
-            autoComplete="tel"
-          />
-        </Field>
-      </fieldset>
-
-      <fieldset className={styles.fieldset}>
-        <legend className={styles.legend}>The occasion</legend>
+        <legend className={styles.legend}>
+          <span className={styles.legendStep}>1</span> Your event
+        </legend>
 
         <Field
           id="Event date"
           label="Event date"
           error={errors['Event date']}
           required
-          hint="The day you need it, not the day you want to collect"
+          hint={`Please give us ${site.leadTime.cakes}.`}
         >
           <input
             type="date"
@@ -296,18 +304,17 @@ export function OrderForm({
           />
         </Field>
 
-        {/* Activates as soon as leadTime.minDays is set in src/content/site.json.
-            With no number supplied we do not guess one. */}
         {tooSoon && (
           <p className={styles.warning} id="lead-time-warning" role="status">
-            That is {daysUntil(eventDate)} day
-            {daysUntil(eventDate) === 1 ? '' : 's'} away, and we usually need at
-            least {minDays}. Send it anyway — we will tell you honestly whether
-            we can fit it in.
+            <strong>
+              That is {daysUntil(eventDate) === 0 ? 'today' : `${daysUntil(eventDate)} day${daysUntil(eventDate) === 1 ? '' : 's'} away`}.
+            </strong>{' '}
+            We usually need at least {minDays} days. Send it anyway and we will
+            tell you honestly whether we can fit it in.
           </p>
         )}
 
-        <Field id="Occasion" label="What is it for">
+        <Field id="Occasion" label="Occasion">
           <select id="Occasion" name="Occasion" data-field="Occasion" defaultValue="">
             <option value="">Choose one</option>
             {OCCASIONS.map((o) => (
@@ -318,22 +325,7 @@ export function OrderForm({
           </select>
         </Field>
 
-        <Field id="Servings" label="How many people">
-          <input
-            type="text"
-            id="Servings"
-            name="Servings"
-            data-field="Servings"
-            inputMode="numeric"
-            placeholder="A rough number is fine"
-          />
-        </Field>
-      </fieldset>
-
-      <fieldset className={styles.fieldset}>
-        <legend className={styles.legend}>What you would like</legend>
-
-        <Field id="Category" label="Type">
+        <Field id="Category" label="What would you like?" required>
           <select
             id="Category"
             name="Category"
@@ -341,7 +333,6 @@ export function OrderForm({
             value={category}
             onChange={(e) => setCategory(e.target.value)}
           >
-            <option value="">Choose one</option>
             {categories.map((c) => (
               <option key={c.id} value={c.name}>
                 {c.name}
@@ -349,30 +340,142 @@ export function OrderForm({
             ))}
           </select>
         </Field>
+      </fieldset>
 
-        {isCake && (
-          <div className={styles.designerWrap}>
-            <div className={styles.designerHead}>
-              <h3 className={styles.designerTitle}>Design your cake</h3>
-              <p className={styles.designerIntro}>
-                A rough idea helps us quote accurately — sketch it here, or upload
-                a photo below. Neither is required.
-              </p>
-            </div>
-            <CakeDesigner
-              design={design}
-              onChange={setDesign}
-              exportRef={exportRef}
+      {/* ── 2. The cake ──────────────────────────────────────────────────── */}
+      {isCake ? (
+        <fieldset className={styles.fieldset}>
+          <legend className={styles.legend}>
+            <span className={styles.legendStep}>2</span> Your cake
+          </legend>
+
+          <Choice
+            name="Size"
+            label="Size"
+            hint={site.prices.maxTiersNote}
+            value={size}
+            onChange={setSize}
+            options={[
+              ...site.prices.sizes.map((s) => ({
+                value: s.size,
+                title: s.size,
+                note: `Serves ${s.serves} · from ${dollars(s.from)}`,
+              })),
+              { value: NOT_SURE, title: 'Not sure', note: 'Tell us how many people. We will suggest a size.' },
+            ]}
+          />
+
+          <Field id="Servings" label="How many people?" hint="A rough number is fine.">
+            <input
+              type="text"
+              id="Servings"
+              name="Servings"
+              data-field="Servings"
+              inputMode="numeric"
+              autoComplete="off"
             />
-          </div>
-        )}
+          </Field>
+
+          <Choice
+            name="Flavor"
+            label="Flavor"
+            value={flavor}
+            onChange={setFlavor}
+            options={[
+              ...site.flavors.map((f) => ({ value: f, title: f })),
+              { value: OTHER, title: 'Other', note: 'Tell us' },
+            ]}
+          />
+          {flavor === OTHER && (
+            <Field id="Flavor detail" label="Which flavor would you like?">
+              <input type="text" id="Flavor detail" name="Flavor detail" autoComplete="off" />
+            </Field>
+          )}
+
+          <Choice
+            name="Filling"
+            label="Filling"
+            hint={site.fillings.note}
+            value={filling}
+            onChange={setFilling}
+            options={[
+              { value: 'None', title: 'None' },
+              { value: 'Pineapple', title: 'Pineapple', note: 'Included' },
+              { value: OTHER, title: 'Other', note: 'Tell us' },
+            ]}
+          />
+          {filling === OTHER && (
+            <Field
+              id="Filling detail"
+              label="Which filling would you like?"
+              hint={`${site.fillings.premium.join(', ')} and other premium fillings are ${site.fillings.premiumPrice}.`}
+            >
+              <input type="text" id="Filling detail" name="Filling detail" autoComplete="off" />
+            </Field>
+          )}
+
+          <Choice
+            name="Cream"
+            label="Cream"
+            value={cream}
+            onChange={setCream}
+            options={site.cream.map((c) => ({
+              value: c.name,
+              title: c.name,
+              note: c.upcharge ?? 'Included',
+            }))}
+          />
+
+          <Choice
+            name="Topper"
+            label="Topper"
+            value={topper}
+            onChange={setTopper}
+            options={[
+              ...site.toppers.map((t) => ({
+                value: t.name,
+                title: t.name,
+                note: t.id === 'own' ? 'Free' : 'Price varies',
+              })),
+              { value: 'No topper', title: 'No topper' },
+            ]}
+          />
+
+          {chosenSize && (
+            <p className={styles.estimate} role="status">
+              <span className="fromPrice">
+                starting at <strong>{dollars(chosenSize.from + extra)}</strong>
+              </span>
+              <span>
+                For a {chosenSize.size} cake in {cream.toLowerCase()}. We quote
+                the final price for your design.
+              </span>
+            </p>
+          )}
+        </fieldset>
+      ) : (
+        <fieldset className={styles.fieldset}>
+          <legend className={styles.legend}>
+            <span className={styles.legendStep}>2</span> How many
+          </legend>
+          <Field id="Servings" label="How many would you like?" hint="A dozen, two dozen, a rough number of guests.">
+            <input type="text" id="Servings" name="Servings" data-field="Servings" autoComplete="off" />
+          </Field>
+        </fieldset>
+      )}
+
+      {/* ── 3. The design ────────────────────────────────────────────────── */}
+      <fieldset className={styles.fieldset}>
+        <legend className={styles.legend}>
+          <span className={styles.legendStep}>3</span> The design
+        </legend>
 
         <Field
           id="What you would like"
-          label="What you would like"
+          label="Design notes"
           error={errors['What you would like']}
           required
-          hint="Flavours, colours, a theme, a photo you have seen — anything you know so far"
+          hint="The theme, colors, a name or message for the cake. Anything you know so far."
         >
           <textarea
             id="What you would like"
@@ -387,74 +490,105 @@ export function OrderForm({
           />
         </Field>
 
+        <div className={styles.upload}>
+          <span className={styles.uploadLabel}>Inspiration photo</span>
+          <span className={styles.uploadHint}>
+            Seen a cake you love? Add a picture and we will design from it.
+          </span>
+          <input
+            type="file"
+            id="inspiration"
+            accept="image/jpeg,image/png,image/webp"
+            className="visually-hidden"
+            disabled={uploading}
+            onChange={(e) => {
+              const file = e.target.files?.[0]
+              if (file) void onInspirationChange(file)
+            }}
+          />
+          <label htmlFor="inspiration" className={styles.uploadButton}>
+            {uploading
+              ? 'Uploading…'
+              : inspirationUrl
+                ? 'Photo added. Choose another'
+                : 'Choose a photo'}
+          </label>
+          <span aria-live="polite" className={styles.uploadStatus}>
+            {uploadError ? (
+              <span className={styles.uploadError}>{uploadError}</span>
+            ) : inspirationUrl ? (
+              <span>Your photo is attached.</span>
+            ) : null}
+          </span>
+        </div>
+
+        {isCake && (
+          <details className={styles.designer}>
+            <summary className={styles.designerSummary}>
+              Sketch your cake <span>Optional</span>
+            </summary>
+            <p className={styles.designerIntro}>
+              Pick colors and decorations to show us roughly what you mean. It
+              is only a sketch. We send it with your request.
+            </p>
+            <CakeDesigner design={design} onChange={setDesign} exportRef={exportRef} />
+          </details>
+        )}
+
         <Field
           id="Dietary"
-          label="Allergies or dietary needs"
-          hint="Tell us here rather than assuming — it changes what we can make"
+          label="Allergies"
+          hint="We bake in a home kitchen with wheat, eggs, milk and nuts, so we cannot make an allergen-free cake. Tell us about any allergy."
         >
+          <input type="text" id="Dietary" name="Dietary" data-field="Dietary" autoComplete="off" />
+        </Field>
+      </fieldset>
+
+      {/* ── 4. You ───────────────────────────────────────────────────────── */}
+      <fieldset className={styles.fieldset}>
+        <legend className={styles.legend}>
+          <span className={styles.legendStep}>4</span> You
+        </legend>
+
+        <Field id="Name" label="Name" error={errors.Name} required>
           <input
             type="text"
-            id="Dietary"
-            name="Dietary"
-            data-field="Dietary"
+            id="Name"
+            name="Name"
+            data-field="Name"
+            autoComplete="name"
+            required
+            aria-invalid={Boolean(errors.Name)}
+            aria-describedby={errors.Name ? 'Name-error' : undefined}
           />
         </Field>
 
-        <Field id="Budget" label="Rough budget" hint="So we can suggest something realistic">
-          <select id="Budget" name="Budget" data-field="Budget" defaultValue="">
-            <option value="">Prefer not to say</option>
-            {BUDGETS.map((b) => (
-              <option key={b} value={b}>
-                {b}
-              </option>
-            ))}
-          </select>
+        <Field id="Phone" label="Phone" hint="So we can text you if we have a quick question.">
+          <input type="tel" id="Phone" name="Phone" data-field="Phone" autoComplete="tel" />
         </Field>
 
-        <Field
-          id="Notes"
-          label="Anything else"
-          hint="Writing on the cake, collection time, anything we should know"
-        >
-          <textarea
-            id="Notes"
-            name="Notes"
-            data-field="Notes"
-            rows={3}
+        <Field id="Email" label="Email" error={errors.Email} required>
+          <input
+            type="email"
+            id="Email"
+            name="Email"
+            data-field="Email"
+            autoComplete="email"
+            spellCheck={false}
+            required
+            aria-invalid={Boolean(errors.Email)}
+            aria-describedby={errors.Email ? 'Email-error' : undefined}
           />
         </Field>
       </fieldset>
 
-      <div className={styles.upload}>
-        <span className={styles.uploadLabel}>Inspiration photo</span>
-        <span className={styles.uploadHint}>
-          Seen a cake you love? Attach a picture and we will match it.
-        </span>
-        <input
-          type="file"
-          id="inspiration"
-          accept="image/jpeg,image/png,image/webp"
-          className="visually-hidden"
-          disabled={uploading}
-          onChange={(e) => {
-            const file = e.target.files?.[0]
-            if (file) onInspirationChange(file)
-          }}
-        />
-        <label htmlFor="inspiration" className={styles.uploadButton}>
-          {uploading
-            ? 'Uploading…'
-            : inspirationUrl
-              ? 'Photo attached — choose another'
-              : 'Choose a photo'}
-        </label>
-        <span aria-live="polite" className={styles.uploadStatus}>
-          {uploadError ? (
-            <span className={styles.uploadError}>{uploadError}</span>
-          ) : inspirationUrl ? (
-            <span>Attached.</span>
-          ) : null}
-        </span>
+      <div className={styles.terms}>
+        <p>
+          <strong>{site.fulfilment.note}</strong>
+        </p>
+        <p>
+          <strong>{site.paymentTerms}</strong>
+        </p>
       </div>
 
       {failure && (
@@ -463,8 +597,8 @@ export function OrderForm({
         </p>
       )}
 
-      <button type="submit" className={`btn ${styles.submit}`} disabled={sending}>
-        {sending ? 'Sending…' : 'Send enquiry'}
+      <button type="submit" className={`btn btn--large ${styles.submit}`} disabled={sending}>
+        {sending ? 'Sending…' : 'Send my request'}
       </button>
 
       <p className={styles.smallprint}>
@@ -476,9 +610,8 @@ export function OrderForm({
 }
 
 /**
- * The label's `for` must be the control's real id, not the label text — several
- * controls here are labelled "What is it for" but named "Occasion", and
- * inferring one from the other silently broke the association on five fields.
+ * A labelled control. The label's `for` is the control's real id, never
+ * inferred from the label text.
  */
 function Field({
   id,
@@ -490,17 +623,16 @@ function Field({
 }: {
   id: string
   label: string
-  children: React.ReactNode
+  children: ReactNode
   error?: string
   hint?: string
   required?: boolean
-}) {
+}): ReactElement {
   return (
     <div className={styles.field}>
       <label className={styles.label} htmlFor={id}>
         {label}
-        {required && <span aria-hidden="true"> *</span>}
-        {required && <span className="visually-hidden"> (required)</span>}
+        {!required && <span className={styles.optional}> (optional)</span>}
       </label>
       {hint && <span className={styles.hint}>{hint}</span>}
       {children}
@@ -510,5 +642,48 @@ function Field({
         </span>
       )}
     </div>
+  )
+}
+
+/**
+ * One choice from a short list, as large tappable cards. Real radio inputs
+ * underneath, so arrow keys move between them and a screen reader announces
+ * "Size, radio group, 1 of 5".
+ */
+function Choice({
+  name,
+  label,
+  hint,
+  value,
+  onChange,
+  options,
+}: {
+  name: string
+  label: string
+  hint?: string
+  value: string
+  onChange: (value: string) => void
+  options: { value: string; title: string; note?: string }[]
+}): ReactElement {
+  return (
+    <fieldset className={styles.choice}>
+      <legend className={styles.label}>{label}</legend>
+      {hint && <span className={styles.hint}>{hint}</span>}
+      <div className={styles.choiceGrid}>
+        {options.map((option) => (
+          <label key={option.value} className={styles.choiceCard}>
+            <input
+              type="radio"
+              name={name}
+              value={option.value}
+              checked={value === option.value}
+              onChange={() => onChange(option.value)}
+            />
+            <span className={styles.choiceTitle}>{option.title}</span>
+            {option.note && <span className={styles.choiceNote}>{option.note}</span>}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   )
 }
