@@ -12,8 +12,10 @@ Most of the original list is now done. What follows is what genuinely remains.
 1. **Reviews.** The home page has a reviews section that stays hidden until
    there is at least one. Add real ones in the admin area (Reviews). Never
    invented ones.
-2. **A 3D cake model.** Save it as `public/models/cake.glb` (see README, "The
-   3D cake"). Until then the hero shows the red rose two-tier photo.
+2. **The 3D cake is a drawing, not a scan.** The hero's 3D cake was modelled
+   in code after the red rose two-tier. If you ever get a real 3D scan of one
+   of your cakes, save it as `public/models/cake.glb` and it takes over (see
+   README, "The 3D cake").
 3. **A sharper kitchen photo, ideally with you in it.** The current one is an
    empty kitchen. A photo of the two of you baking would do far more.
 4. **Check these photos are OK to show.** Some cakes show a customer's name or

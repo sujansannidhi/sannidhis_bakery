@@ -14,7 +14,8 @@
     "fonts:subset": "python3 scripts/subset-fonts.py",
     "shoot": "node scripts/shoot.mjs",
     "check:env": "node scripts/check-env.mjs",
-    "migrate:content": "node scripts/migrate-content.mjs"
+    "migrate:content": "node scripts/migrate-content.mjs",
+    "build:model": "node scripts/build-cake-model.mjs && npx --yes @gltf-transform/cli@4 meshopt public/models/cake.glb public/models/cake.glb"
   },
   "overrides": {
     "sharp": "^0.35.3",

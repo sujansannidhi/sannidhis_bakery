@@ -28,24 +28,32 @@ function webglAvailable(): boolean {
   }
 }
 
-/** Runs once the page has fully loaded and the browser has a quiet moment. */
-function whenIdle(run: () => void): () => void {
-  let cancelled = false
-  const go = (): void => {
-    if (!cancelled) run()
+/**
+ * Runs the first time the visitor does anything: moves the pointer, touches
+ * the screen, scrolls or presses a key.
+ *
+ * The 3D scene is the heaviest thing on the page, and starting it while the
+ * page is still loading makes the page slow to respond. Until that first
+ * movement the photograph is shown, which is also what a visitor who never
+ * interacts will see.
+ */
+const FIRST_MOVES = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'] as const
+
+function onFirstInteraction(run: () => void): () => void {
+  let done = false
+  const stop = (): void => {
+    for (const type of FIRST_MOVES) window.removeEventListener(type, go)
   }
-  const schedule = (): void => {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(go, { timeout: 2500 })
-    } else {
-      setTimeout(go, 1200)
-    }
+  function go(): void {
+    if (done) return
+    done = true
+    stop()
+    run()
   }
-  if (document.readyState === 'complete') schedule()
-  else window.addEventListener('load', schedule, { once: true })
+  for (const type of FIRST_MOVES) window.addEventListener(type, go, { passive: true })
   return () => {
-    cancelled = true
-    window.removeEventListener('load', schedule)
+    done = true
+    stop()
   }
 }
 
@@ -88,7 +96,7 @@ export function HeroCake({ src }: { src: string }): ReactElement | null {
       holder.current?.closest<HTMLElement>('[data-hero]')?.setAttribute('data-model', 'false')
       return
     }
-    const cancel = whenIdle(() => setEnabled(true))
+    const cancel = onFirstInteraction(() => setEnabled(true))
     const onChange = (): void => {
       if (reduced.matches) standDown()
     }

@@ -48,8 +48,13 @@ working.
 
 ### The 3D cake
 
-The home page hero can show a 3D cake that turns as you scroll. It switches on
-by itself when this file exists:
+The home page hero shows a 3D cake that turns as you scroll. The model in the
+repo is drawn in code by `scripts/build-cake-model.mjs`, after our red rose
+two-tier cake (cream tiers, a gold leaf seam, roses and baby's breath). Run
+`npm run build:model` to rebuild it after changing that script.
+
+To use a different model (a 3D scan of a real cake, or one made in Blender),
+replace the file. The 3D hero is on whenever this file exists:
 
 ```
 public/models/cake.glb
@@ -59,8 +64,9 @@ public/models/cake.glb
   compression. Any size or origin is fine: the site centres and scales it.
 - No file, no WebGL, or "reduce motion" switched on: the hero shows the photo
   named in `site.json` → `hero.poster` instead. It is never blank.
-- The photo always loads first, and the 3D code is only downloaded when a
-  model exists.
+- The photo always loads first. The 3D code and the model are only downloaded
+  the first time a visitor touches, scrolls or moves the pointer, so they never
+  slow the page's first load.
 - After adding or removing the file, restart `npm run dev` (or redeploy).
 
 ## Before you start (once per computer)

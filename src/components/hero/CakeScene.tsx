@@ -17,7 +17,7 @@ type Props = {
  * and height. Below 1 so it has air around it and room to come closer on
  * scroll without touching the arch.
  */
-const FILL = 0.7
+const FILL = 0.8
 
 /**
  * The cake itself. Whatever size and origin the GLB was exported with, it is
@@ -60,7 +60,7 @@ function Cake({ src, getProgress, onReady }: Props): ReactElement {
     // A very slow idle turn so the cake is alive before the first scroll.
     const idle = state.clock.elapsedTime * 0.12
     node.rotation.y = -0.5 + idle + p * Math.PI * 1.5
-    node.position.y = -0.1 + p * 0.3
+    node.position.y = 0.02 + p * 0.22
     node.position.z = p * 0.7
     node.rotation.x = 0.08 - p * 0.05
   })
@@ -99,8 +99,9 @@ export default function CakeScene({ src, getProgress, onReady }: Props): ReactEl
         camera={{ position: [0, 0.55, 5.2], fov: 30 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
-        <hemisphereLight args={['#fff6ea', '#501624', 1.1]} />
-        <directionalLight position={[3, 5, 4]} intensity={2.2} color="#fff3e0" />
+        <hemisphereLight args={['#fff8ee', '#a8727c', 1.9]} />
+        <directionalLight position={[3, 5, 4]} intensity={2.0} color="#fff6e6" />
+        <directionalLight position={[-2, 1.5, 5]} intensity={0.9} color="#ffffff" />
         <directionalLight position={[-4, 2, -2]} intensity={0.7} color="#f6dde2" />
         <Suspense fallback={null}>
           <Cake src={src} getProgress={getProgress} onReady={onReady} />

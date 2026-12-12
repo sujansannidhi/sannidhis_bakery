@@ -59,8 +59,10 @@ A currant ground with the headline, one button, and the cake in a gold arch.
 The arch holds a photo. If `public/models/cake.glb` exists, a 3D cake fades
 in over the photo, the hero becomes about 1.5 screens tall, and the cake turns,
 lifts and comes closer as the page scrolls. The photo is the largest paint and
-loads first. three.js is only downloaded when a model exists, and never for
-visitors who ask for reduced motion or have no WebGL.
+loads first. three.js and the model are downloaded on the visitor's first
+touch, scroll or pointer move, and never for visitors who ask for reduced
+motion or have no WebGL. The model itself is built by
+`scripts/build-cake-model.mjs` (about 460 KB, Meshopt compressed).
 
 ## Motion
 
