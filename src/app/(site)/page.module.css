@@ -1,504 +1,493 @@
 /* ==========================================================================
-   Home
+   Home page sections. The hero has its own module in components/hero.
    ========================================================================== */
 
-/* ── Hero ────────────────────────────────────────────────────────────────── */
-
-.hero {
-  /* Pulled up under the transparent sticky header. */
-  margin-top: -72px;
-  padding-top: 72px;
-  padding-bottom: var(--s-64);
-}
-
-@media (min-width: 900px) {
-  .hero {
-    min-height: 88vh;
-    display: flex;
-    align-items: center;
-    padding-bottom: var(--s-104);
-  }
-}
-
-.heroInner {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-40);
-  width: 100%;
-}
-
-@media (min-width: 900px) {
-  .heroInner {
-    /* 45 / 55. The photograph takes the larger share; the type sits beside it. */
-    grid-template-columns: 45fr 55fr;
-    gap: var(--s-64);
-    align-items: center;
-  }
-}
-
-/* On mobile the photograph goes first, above the type. */
-.heroFigure {
-  order: -1;
-  margin: 0;
-}
-
-@media (min-width: 900px) {
-  .heroFigure {
-    order: 0;
-    display: flex;
-    justify-content: flex-end;
-  }
-}
-
-/* The positioning context for the case card — sized to the photograph itself. */
-.heroPhotoWrap {
-  position: relative;
-  display: block;
-}
-
-.heroPhoto {
-  width: 100%;
-  overflow: hidden;
-}
-
-/*
-  The hero photograph is the tallest portrait in the set (AR 0.67). At the full
-  55% column width it would stand over 1000px tall and push the case card — the
-  last beat of the load sequence — below the fold on a laptop. So on desktop it
-  is bounded by HEIGHT rather than width and right-aligned in its column: the
-  photo keeps its native ratio exactly, and the hero still lands near 88vh.
-  Cropping it to fit would have been the other option, and it is not available —
-  cropping into the cake is what the whole pipeline exists to avoid.
-*/
-@media (min-width: 900px) {
-  .heroPhotoWrap {
-    height: min(72vh, 760px);
-  }
-
-  .heroPhoto {
-    height: 100%;
-    width: auto;
-  }
-}
-
-.heroCard {
-  position: relative;
-  z-index: 2;
-  width: min(272px, 82%);
-  /* Sits over the lower-left of the photograph rather than below it. */
-  margin-top: -132px;
-  margin-left: var(--s-16);
-}
-
-@media (min-width: 900px) {
-  .heroCard {
-    position: absolute;
-    /* Breaks the photograph's left edge — one of the two deliberate
-       container breaks on this page. */
-    left: -48px;
-    bottom: 40px;
-    top: auto;
-    margin: 0;
-    width: 288px;
-  }
-}
-
-.heroText {
+/* A section heading with a quiet link on the same line, on wide screens. */
+.headRow {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--s-24);
-}
-
-.heroTitle {
-  font-size: var(--t-76);
-  margin: 0;
-}
-
-.heroLede {
-  font-size: var(--t-17);
-  color: var(--stone);
-  max-width: 38ch;
-  margin: 0;
-}
-
-.heroActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-24);
-  margin-top: var(--s-8);
-}
-
-/* ── The one choreographed load sequence on the site ─────────────────────── */
-
-.heroText > * {
-  animation: settle 700ms var(--ease-out-expo) both;
-}
-
-.heroText > *:nth-child(1) {
-  animation-delay: 60ms;
-}
-.heroText > *:nth-child(2) {
-  animation-delay: 160ms;
-}
-.heroText > *:nth-child(3) {
-  animation-delay: 240ms;
-}
-
-.heroPhoto {
-  animation: place 900ms var(--ease-out-expo) 200ms both;
-}
-
-.heroCard {
-  animation: fadeIn 500ms ease 900ms both;
-}
-
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes place {
-  from {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .heroText > *,
-  .heroPhoto,
-  .heroCard {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* ── Promise band ────────────────────────────────────────────────────────── */
-
-.promise {
-  display: grid;
-  grid-template-columns: 1fr;
   gap: var(--s-16);
 }
 
-@media (min-width: 640px) {
-  .promise {
+@media (min-width: 768px) {
+  .headRow {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-40);
+  }
+}
+
+/* ── 2. Why us ───────────────────────────────────────────────────────────── */
+
+.why {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-24);
+}
+
+.whyCard {
+  padding: var(--s-24);
+  background: var(--shelf);
+  border-top: 1px solid var(--gold);
+}
+
+.whyTitle {
+  margin-bottom: var(--s-8);
+  color: var(--currant);
+}
+
+.whyCard p {
+  color: var(--stone);
+}
+
+@media (min-width: 860px) {
+  .why {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--gutter);
   }
-}
 
-.promiseItem {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  /* --stone fails 4.5:1 on --shelf; secondary text on this band is --ink. */
-  color: var(--ink);
-  margin: 0;
-  max-width: none;
-}
+  .whyCard {
+    padding: var(--s-40) var(--s-24) var(--s-40);
+  }
 
-/* ── Categories ──────────────────────────────────────────────────────────── */
+  /* The middle card stands a little taller: three cards, not three clones. */
+  .whyCard:nth-child(2) {
+    background: var(--currant);
+    margin-block: calc(var(--s-16) * -1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 
-.categories {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-40);
-}
+  .whyCard:nth-child(2) .whyTitle {
+    color: var(--paper);
+  }
 
-@media (min-width: 560px) {
-  .categories {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--s-40) var(--gutter);
+  .whyCard:nth-child(2) p {
+    color: var(--paper-soft);
   }
 }
 
-@media (min-width: 1000px) {
-  .categories {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/*
-  Equal column WIDTHS, native heights.
-
-  Each block's height is its own width divided by its own aspect ratio, so the
-  four bottom edges land at four different places and the case cards sit on a
-  ragged baseline. Forcing a uniform square across 16 source aspect ratios would
-  mean cropping into the cakes, which the brief forbids outright. The ragged
-  baseline is the layout being honest about the photographs.
-*/
-.category {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  text-decoration: none;
-  color: inherit;
-  align-self: start;
-}
-
-.categoryPhoto {
-  width: 100%;
-  overflow: hidden;
-}
-
-.categoryPhoto img {
-  transition: transform 400ms ease-out;
-}
-
-.category:hover .categoryPhoto img,
-.category:focus-visible .categoryPhoto img {
-  transform: scale(1.03);
-}
-
-.categoryMeta {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--stone);
-  display: flex;
-  align-items: center;
-  gap: var(--s-8);
-}
-
-/* ── Featured ────────────────────────────────────────────────────────────── */
+/* ── 3. Featured cakes ───────────────────────────────────────────────────── */
 
 .featured {
+  list-style: none;
+  padding: 0;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-40);
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-24) var(--s-16);
 }
 
-@media (min-width: 560px) {
+@media (min-width: 900px) {
   .featured {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--s-64) var(--gutter);
   }
 }
 
-@media (min-width: 1000px) {
-  .featured {
-    grid-template-columns: repeat(3, 1fr);
+.cake,
+.alsoItem {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.cakePhoto,
+.alsoPhoto {
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.cakePhoto img,
+.alsoPhoto img,
+.occasionPhoto img {
+  transition: transform 500ms var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .cake:hover img,
+  .alsoItem:hover img,
+  .occasion:hover img {
+    transform: scale(1.04);
   }
 }
 
-.product {
-  display: flex;
-  flex-direction: column;
-  align-self: start;
+.cakeName {
+  font-family: var(--display);
+  font-size: var(--t-21);
+  line-height: 1.2;
+  font-variation-settings: 'SOFT' 80, 'WONK' 0, 'opsz' 24;
+  letter-spacing: -0.01em;
+  padding-top: 10px;
+  border-top: 1px solid var(--gold);
 }
 
-.productPhoto {
-  width: 100%;
+.cakeMeta {
+  margin-top: 2px;
+  font-size: var(--t-15);
+  line-height: 1.4;
+  color: var(--stone);
+}
+
+/* ── 4. Occasions ────────────────────────────────────────────────────────── */
+
+.occasions {
+  list-style: none;
+  display: flex;
+  gap: var(--s-16);
+  padding: 0 var(--margin) var(--s-8);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margin);
+  scrollbar-width: none;
+}
+
+.occasions::-webkit-scrollbar {
+  display: none;
+}
+
+.occasionItem {
+  flex: 0 0 64%;
+  max-width: 300px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1000px) {
+  .occasions {
+    max-width: var(--container);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--gutter);
+    overflow: visible;
+  }
+
+  .occasionItem {
+    max-width: none;
+  }
+
+  /* A stepped row rather than a flat one. */
+  .occasionItem:nth-child(even) {
+    margin-top: var(--s-40);
+  }
+}
+
+.occasion {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  padding-bottom: 52px;
+}
+
+.occasionPhoto {
   overflow: hidden;
 }
 
-.productPhoto img {
-  transition: transform 400ms ease-out;
+/* The name sits on a currant plate that overlaps the foot of the photograph. */
+.occasionPlate {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 14px 16px;
+  background: var(--currant);
+  border-top: 1px solid var(--gold);
+  color: var(--paper);
+  transition: background 150ms ease;
 }
 
-.product:hover .productPhoto img {
-  transform: scale(1.03);
+.occasion:hover .occasionPlate {
+  background: var(--currant-deep);
 }
 
-/* ── Order steps ─────────────────────────────────────────────────────────── */
+.occasionName {
+  font-family: var(--display);
+  font-size: var(--t-21);
+  line-height: 1.15;
+  font-variation-settings: 'SOFT' 80, 'WONK' 0, 'opsz' 24;
+  letter-spacing: -0.01em;
+}
+
+.occasionLine {
+  font-size: var(--t-13);
+  line-height: 1.35;
+  color: var(--paper-soft);
+}
+
+/* ── 5. Steps ────────────────────────────────────────────────────────────── */
 
 .steps {
+  list-style: none;
+  padding: 0;
   display: grid;
-  grid-template-columns: 1fr;
   gap: var(--s-40);
-  counter-reset: step;
-}
-
-@media (min-width: 640px) {
-  .steps {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--s-64) var(--gutter);
-  }
-}
-
-@media (min-width: 1000px) {
-  .steps {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }
 
 .step {
+  position: relative;
+  padding-top: var(--s-24);
+  border-top: 1px solid var(--gold);
+}
+
+.stepNumber {
+  display: block;
+  font-family: var(--display);
+  font-size: var(--t-76);
+  line-height: 0.9;
+  font-variation-settings: 'SOFT' 80, 'WONK' 0, 'opsz' 144;
+  color: var(--paper);
+  margin-bottom: var(--s-16);
+  font-variant-numeric: lining-nums;
+}
+
+.stepTitle {
+  margin-bottom: var(--s-8);
+}
+
+@media (min-width: 860px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-64);
+  }
+}
+
+.terms {
+  margin-top: var(--s-40);
+  padding-top: var(--s-24);
+  border-top: 1px solid var(--gold-soft);
+  max-width: none;
+  font-size: var(--t-15);
+}
+
+/* ── 6. Build your cake ──────────────────────────────────────────────────── */
+
+.build {
+  display: grid;
+  gap: var(--s-16);
+}
+
+@media (min-width: 900px) {
+  .build {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gutter);
+  }
+
+  .buildSizes {
+    grid-column: 1 / -1;
+  }
+}
+
+.buildBlock {
+  padding: var(--s-24);
+  border: 1px solid var(--hairline-strong);
+  border-top: 1px solid var(--gold);
+  background: var(--paper);
+}
+
+.buildTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--s-24);
+  font-size: var(--t-27);
+}
+
+/* The step number, in a small ring. */
+.buildStep {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  font-family: var(--body);
+  font-size: var(--t-15);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--currant);
+}
+
+.sizes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-24) var(--s-16);
+}
+
+@media (min-width: 700px) {
+  .sizes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.size {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.sizeGlyph {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  margin-bottom: var(--s-8);
+}
+
+.sizeName {
+  font-weight: 500;
+}
+
+.sizeServes {
+  font-size: var(--t-15);
+  color: var(--stone);
+}
+
+.options {
+  list-style: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: var(--s-16);
 }
 
-.stepNumber {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  letter-spacing: 0.08em;
-  color: var(--ink);
-  padding-bottom: var(--s-16);
-  border-bottom: 1px solid var(--hairline-strong);
+.options li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: var(--s-16);
+  border-left: 1px solid var(--gold);
 }
 
-.stepTitle {
-  font-size: var(--t-21);
-  margin: 0;
+.options strong {
+  font-weight: 500;
 }
 
-.stepBody {
+.options span {
   font-size: var(--t-15);
-  color: var(--ink);
-  margin: 0;
+  line-height: 1.5;
+  color: var(--stone);
 }
 
-/* ── Story ───────────────────────────────────────────────────────────────── */
+.buildNote {
+  margin-top: var(--s-24);
+  font-size: var(--t-15);
+  color: var(--stone);
+}
+
+.basis {
+  margin-top: var(--s-24);
+  font-size: var(--t-15);
+  color: var(--stone);
+  max-width: 72ch;
+}
+
+/* ── 8. Story ────────────────────────────────────────────────────────────── */
 
 .story {
   display: grid;
-  grid-template-columns: 1fr;
   gap: var(--s-40);
   align-items: center;
 }
 
 @media (min-width: 900px) {
   .story {
-    grid-template-columns: 5fr 6fr;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
     gap: var(--s-104);
   }
+}
+
+.storyFigure {
+  position: relative;
+  max-width: 520px;
+  /* Room for the keyline, which sits outside the photograph. */
+  margin: 10px;
+}
+
+.storyFigure::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border: 1px solid var(--gold);
+  pointer-events: none;
 }
 
 .storyBody {
   display: flex;
   flex-direction: column;
-  gap: var(--s-24);
   align-items: flex-start;
+  gap: var(--s-16);
 }
 
-.storyBody p {
-  color: var(--ink);
-  margin: 0;
+.storyBody h2 {
+  margin-bottom: var(--s-8);
 }
 
-/* ── Photo strip ─────────────────────────────────────────────────────────── */
-
-/* Full-bleed, edge to edge — one of the two deliberate container breaks. */
-.strip {
-  width: 100%;
-  overflow: hidden;
-  padding-block: 0;
+.storyBody :global(.ornament) {
+  margin-bottom: 0;
 }
 
-.stripTrack {
-  display: flex;
-  gap: 4px;
-  width: max-content;
-  animation: drift 90s linear infinite;
+.storyBody :global(.btn) {
+  margin-top: var(--s-8);
 }
 
-.strip:hover .stripTrack,
-.strip:focus-within .stripTrack {
-  animation-play-state: paused;
+/* ── 9. Also from our kitchen ────────────────────────────────────────────── */
+
+.also {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-24) var(--s-16);
 }
 
-.stripItem {
-  flex: 0 0 auto;
-  height: 220px;
+@media (min-width: 900px) {
+  .also {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gutter);
+  }
+}
+
+/* ── 10. Final call ──────────────────────────────────────────────────────── */
+
+.final {
+  position: relative;
+}
+
+.final::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--gold-soft);
+  pointer-events: none;
 }
 
 @media (min-width: 768px) {
-  .stripItem {
-    height: 320px;
+  .final::before {
+    inset: 16px;
   }
 }
 
-.stripItem picture {
-  height: 100%;
-  width: auto;
-}
-
-.stripItem img {
-  height: 100%;
-  width: auto;
-}
-
-@keyframes drift {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    /* The track renders the set twice; -50% is one full set. */
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stripTrack {
-    animation: none;
-    width: 100%;
-    overflow-x: auto;
-  }
-}
-
-/* ── CTA band ────────────────────────────────────────────────────────────── */
-
-.cta {
-  background: var(--currant);
-  color: var(--paper);
-}
-
-.ctaInner {
+.finalInner {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: var(--s-24);
 }
 
-@media (min-width: 768px) {
-  .ctaInner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-40);
-  }
-}
-
-.ctaTitle {
-  color: var(--paper);
-  font-size: var(--t-36);
-  margin: 0;
-  max-width: 20ch;
-}
-
-/* ── Shared ──────────────────────────────────────────────────────────────── */
-
-.sectionHead {
-  margin-bottom: var(--s-40);
-}
-
-@media (min-width: 768px) {
-  .sectionHead {
-    margin-bottom: var(--s-64);
-  }
+.finalInner p {
+  max-width: 44ch;
+  margin-top: calc(var(--s-8) * -1);
 }
