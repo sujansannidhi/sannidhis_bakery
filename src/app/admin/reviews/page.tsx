@@ -16,17 +16,18 @@ export default async function AdminReviewsPage() {
     )
   }
 
-  try {
-    const reviews = await listReviews()
-    return <ReviewsEditor initial={reviews} />
-  } catch (error) {
+  const reviews = await listReviews().catch((error: unknown) =>
+    error instanceof Error ? error.message : 'Unknown error.'
+  )
+
+  if (typeof reviews === 'string') {
     return (
       <>
         <h1 className={styles.pageTitle}>Reviews</h1>
-        <ErrorNotice
-          message={error instanceof Error ? error.message : 'Unknown error.'}
-        />
+        <ErrorNotice message={reviews} />
       </>
     )
   }
+
+  return <ReviewsEditor initial={reviews} />
 }

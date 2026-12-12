@@ -18,26 +18,25 @@ export default async function AdminMenuPage() {
     )
   }
 
-  try {
-    const [products, categories] = await Promise.all([
-      listProducts(),
-      listCategories(),
-    ])
-    return (
-      <MenuEditor
-        initialProducts={products}
-        initialCategories={categories}
-        storageReady={isFirebaseConfigured()}
-      />
-    )
-  } catch (error) {
+  const loaded = await Promise.all([listProducts(), listCategories()]).catch(
+    (error: unknown) => (error instanceof Error ? error.message : 'Unknown error.')
+  )
+
+  if (typeof loaded === 'string') {
     return (
       <>
         <h1 className={styles.pageTitle}>Menu</h1>
-        <ErrorNotice
-          message={error instanceof Error ? error.message : 'Unknown error.'}
-        />
+        <ErrorNotice message={loaded} />
       </>
     )
   }
+
+  const [products, categories] = loaded
+  return (
+    <MenuEditor
+      initialProducts={products}
+      initialCategories={categories}
+      storageReady={isFirebaseConfigured()}
+    />
+  )
 }

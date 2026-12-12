@@ -1,6 +1,5 @@
 'use client'
 
-import { useRef } from 'react'
 import { CakePreview } from './CakePreview'
 import {
   COLOURS,

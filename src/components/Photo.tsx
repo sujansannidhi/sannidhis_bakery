@@ -80,9 +80,7 @@ export function Photo({
           rel="preload"
           as="image"
           type={avif ? 'image/avif' : 'image/jpeg'}
-          // eslint-disable-next-line react/no-unknown-property
           imageSrcSet={avif ?? jpg ?? undefined}
-          // eslint-disable-next-line react/no-unknown-property
           imageSizes={sizes}
           fetchPriority="high"
         />
