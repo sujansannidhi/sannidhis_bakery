@@ -14,11 +14,12 @@
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { WIDTHS } from './build-images.mjs'
+import { WIDTHS, resolveSource } from './build-images.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC_PHOTOS = path.join(ROOT, 'assets', 'bakery-photos')
 const CROPPED = path.join(ROOT, 'assets', 'cropped')
+const INSTAGRAM = path.join(ROOT, 'assets', 'instagram')
 const IMG = path.join(ROOT, 'public', 'img')
 const SRC = path.join(ROOT, 'src')
 const MANIFEST = path.join(ROOT, 'src', 'content', 'products.json')
@@ -78,9 +79,14 @@ async function main() {
       continue
     }
 
-    const croppedSource = path.join(CROPPED, p.sourceFile)
-    if (!(await exists(croppedSource))) {
-      errors.push(`${p.id}: cropped source missing — ${p.sourceFile}`)
+    // Screenshot masters live in assets/cropped, which is not committed, so a
+    // missing one only matters on a machine that is about to rebuild images.
+    // Instagram masters are committed and must always be present.
+    const { input } = resolveSource(p.sourceFile)
+    if (!(await exists(input))) {
+      const message = `${p.id}: source missing — ${path.relative(ROOT, input)}`
+      if (p.sourceFile.startsWith('instagram/')) errors.push(message)
+      else if (await exists(CROPPED)) errors.push(message)
     }
 
     for (const w of p.widths ?? []) {
@@ -147,6 +153,16 @@ async function main() {
     if (unused.length) {
       warnings.push(
         `${unused.length} source photo(s) never used on the site: ${unused.join(', ')}`
+      )
+    }
+  }
+
+  if (await exists(INSTAGRAM)) {
+    const all = (await fs.readdir(INSTAGRAM)).filter((f) => /\.jpe?g$/i.test(f))
+    const unused = all.filter((f) => !usedSources.has(`instagram/${f}`))
+    if (unused.length) {
+      warnings.push(
+        `${unused.length} Instagram photo(s) not on the site (alternate angles or duplicates): see assets/instagram/`
       )
     }
   }

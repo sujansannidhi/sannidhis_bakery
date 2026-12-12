@@ -95,6 +95,7 @@ async function main() {
     const doc = {
       name: p.name,
       category: p.category,
+      occasions: p.occasions ?? [],
       blurb: p.blurb,
       alt: p.alt,
       featured: Boolean(p.featured),

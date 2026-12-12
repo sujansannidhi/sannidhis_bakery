@@ -1,11 +1,14 @@
 {
-  "_comment": "Single source of truth for every product on the site. Editorial fields (name, category, blurb, alt, featured, order) are yours to edit by hand. The measured fields (image, width, height, aspectRatio, lqip) are filled in automatically by `npm run images:build` — do not edit those, they will be overwritten. Every blurb and alt line here describes only what is visible in the photograph; no flavour or ingredient has been assumed. See CONTENT-TODO.md.",
+  "_comment": "Single source of truth for every product on the site. Editorial fields (name, category, occasions, blurb, alt, featured) are yours to edit by hand. `occasions` is a list of ids from site.json → occasions and decides which gallery filters a photo appears under; leave it empty for a photo that fits none. The measured fields (image, width, height, aspectRatio, widths, lqip) are filled in automatically by `npm run images:build` — do not edit those, they will be overwritten. Every blurb and alt line describes only what is visible in the photograph; no flavour or ingredient has been assumed.",
   "products": [
     {
       "id": "gold-leaf-bears",
       "sourceFile": "photo-01.png",
       "name": "Gold Leaf & Bears",
       "category": "cakes",
+      "occasions": [
+        "baby"
+      ],
       "blurb": "Two tiers, gold leaf, a sphere cluster and two fondant bears.",
       "alt": "Two-tier ivory buttercream cake with flecks of gold leaf running diagonally, a cluster of gold, white and grey spheres up one side, dried palm leaves and two small fondant teddy bears.",
       "featured": true,
@@ -25,6 +28,7 @@
       "sourceFile": "photo-02.png",
       "name": "Chocolate-Covered Strawberries",
       "category": "strawberries",
+      "occasions": [],
       "blurb": "Whole strawberries dipped in chocolate, drizzled, packed by the tray.",
       "alt": "Two foil trays of whole strawberries dipped in dark and milk chocolate, each finished with a contrasting drizzle, on a kitchen counter beside a window.",
       "featured": true,
@@ -45,6 +49,9 @@
       "sourceFile": "photo-03.png",
       "name": "Red Rose Two-Tier",
       "category": "cakes",
+      "occasions": [
+        "weddings"
+      ],
       "blurb": "Two white tiers, a gold leaf seam, fresh red roses.",
       "alt": "Two-tier white buttercream cake with a diagonal seam of gold leaf, topped and flanked with deep red roses and sprigs of baby's breath.",
       "featured": true,
@@ -64,6 +71,10 @@
       "sourceFile": "photo-04.png",
       "name": "Blueberry Naked Layer",
       "category": "cakes",
+      "occasions": [
+        "fruit-cream",
+        "birthdays"
+      ],
       "blurb": "Bare-sided sponge, whipped cream, blueberries piled on top.",
       "alt": "Rustic bare-sided layer cake with the sponge and cream layers showing, thick whipped cream on top and a ring of fresh blueberries around a single candle.",
       "featured": false,
@@ -83,6 +94,9 @@
       "sourceFile": "photo-05.png",
       "name": "Butterfly Two-Tier",
       "category": "cakes",
+      "occasions": [
+        "birthdays"
+      ],
       "blurb": "White tiers, a climb of paper butterflies, gold wings and macarons.",
       "alt": "Two-tier white cake with pink and lavender butterflies climbing one side, large gold butterfly wings behind, a gold Happy Birthday topper and two macarons on the lower tier.",
       "featured": true,
@@ -102,6 +116,9 @@
       "sourceFile": "photo-06.png",
       "name": "Strawberry & Blossom",
       "category": "cakes",
+      "occasions": [
+        "fruit-cream"
+      ],
       "blurb": "Vertical piped buttercream, sliced strawberries and white blossom.",
       "alt": "Tall cake with vertical piped buttercream ridges flecked with pink, crowned with sliced strawberries and sprigs of small white blossom, lit by direct sunlight.",
       "featured": true,
@@ -121,6 +138,7 @@
       "sourceFile": "photo-07.png",
       "name": "Chocolate Chip Cookies",
       "category": "cookies",
+      "occasions": [],
       "blurb": "Thick, soft-centred cookies packed with chocolate chips.",
       "alt": "Six thick chocolate chip cookies piled on a white plate with a green floral rim.",
       "featured": false,
@@ -140,6 +158,7 @@
       "sourceFile": "photo-08.png",
       "name": "Sprinkle Cake Pops",
       "category": "cake-pops",
+      "occasions": [],
       "blurb": "White chocolate shell, rainbow nonpareils, one bite each.",
       "alt": "A dozen cake pops coated in white chocolate and scattered with rainbow nonpareil sprinkles, standing on sticks in a white block.",
       "featured": true,
@@ -159,6 +178,9 @@
       "sourceFile": "photo-09.png",
       "name": "Fruit & Cream Drip",
       "category": "cakes",
+      "occasions": [
+        "fruit-cream"
+      ],
       "blurb": "A pale drip over cream, fresh fruit and chocolate rolls on top.",
       "alt": "Round cream-frosted cake with a pale yellow drip down the sides, topped with strawberries, blueberries, pineapple and kiwi and three chocolate cigar rolls.",
       "featured": false,
@@ -179,6 +201,10 @@
       "sourceFile": "photo-10.png",
       "name": "Whipped Cream & Fruit",
       "category": "cakes",
+      "occasions": [
+        "fruit-cream",
+        "birthdays"
+      ],
       "blurb": "Whipped cream, piped rosettes, a ring of fresh fruit.",
       "alt": "Round whipped cream cake with piped rosettes and a ring of kiwi, strawberry and peach around the edge, and a birthday message written across the top in chocolate.",
       "featured": false,
@@ -199,6 +225,9 @@
       "sourceFile": "photo-11.png",
       "name": "Oh Baby Ombré",
       "category": "cakes",
+      "occasions": [
+        "baby"
+      ],
       "blurb": "Blue-to-cream ombré, sugar pearls, a piped crown and a small bear.",
       "alt": "Single-tier cake shading from pale blue at the top down to cream at the base, dotted with sugar pearls, with a piped blue crown, a fondant teddy bear and a glittered Oh Baby topper.",
       "featured": false,
@@ -217,6 +246,9 @@
       "sourceFile": "photo-12.png",
       "name": "Fruit Ring",
       "category": "cakes",
+      "occasions": [
+        "fruit-cream"
+      ],
       "blurb": "A full ring of kiwi, strawberry and pineapple on cream.",
       "alt": "Overhead view of a round cream-frosted cake edged with a ring of sliced kiwi, strawberries and pineapple alternating with piped cream rosettes.",
       "featured": false,
@@ -236,6 +268,7 @@
       "sourceFile": "photo-13.png",
       "name": "Wrapped Cake Pops",
       "category": "cake-pops",
+      "occasions": [],
       "blurb": "Individually wrapped and gold-tied, ready to hand out.",
       "alt": "Cake pops in pink and white, each sealed in a clear cellophane bag tied with gold ribbon, standing upright on sticks in a white block.",
       "featured": true,
@@ -256,6 +289,9 @@
       "sourceFile": "photo-14.png",
       "name": "Chocolate Overload",
       "category": "cakes",
+      "occasions": [
+        "birthdays"
+      ],
       "blurb": "Dark ganache pooled on top, chocolate bars and Oreos stacked over.",
       "alt": "Cake with dark chocolate ganache pooled on top and dripping down white buttercream sides, loaded with Oreos, chocolate bars, malt balls and a striped wafer straw.",
       "featured": true,
@@ -275,6 +311,10 @@
       "sourceFile": "photo-15.png",
       "name": "Building Block Birthday",
       "category": "cakes",
+      "occasions": [
+        "kids",
+        "birthdays"
+      ],
       "blurb": "Fondant bricks in seven colours, figurines and a number topper.",
       "alt": "Round cake covered in coloured fondant bricks with a child's name piped across the front, a number seven topper and small figurines arranged around the top edge.",
       "featured": false,
@@ -294,6 +334,9 @@
       "sourceFile": "photo-16.png",
       "name": "Cookies & Cream Drip",
       "category": "cakes",
+      "occasions": [
+        "birthdays"
+      ],
       "blurb": "Chocolate drip over buttercream, Oreos and white chocolate on top.",
       "alt": "Cake with a chocolate drip over pale buttercream, topped with Oreos and white and dark chocolate pieces, with chocolate chips pressed around the base.",
       "featured": true,
@@ -314,6 +357,9 @@
       "sourceFile": "photo-17.png",
       "name": "Fresh Fruit & Cream",
       "category": "cakes",
+      "occasions": [
+        "fruit-cream"
+      ],
       "blurb": "Cream-frosted, a piped shell border, a crown of fresh fruit.",
       "alt": "Round cream-frosted cake with a piped shell border around the base and a crown of sliced strawberries, kiwi and pineapple arranged on top.",
       "featured": false,
@@ -334,6 +380,9 @@
       "sourceFile": "photo-18.png",
       "name": "Ruffle & Bloom",
       "category": "cakes",
+      "occasions": [
+        "birthdays"
+      ],
       "blurb": "Combed buttercream, fresh pink blooms, a gold fan topper.",
       "alt": "Single-tier cake with vertically combed ivory buttercream, pink and white flowers up one side, a gold pleated fan topper and a small pink plaque, photographed outdoors.",
       "featured": true,
@@ -354,6 +403,10 @@
       "sourceFile": "photo-19.png",
       "name": "Match Day",
       "category": "cakes",
+      "occasions": [
+        "kids",
+        "birthdays"
+      ],
       "blurb": "Green fondant pitch, fondant footballs and a number five.",
       "alt": "Round cake covered in green fondant with a pale drip down the sides, decorated with black and white fondant footballs, a number five medallion and a mirrored Happy Birthday topper.",
       "featured": true,
@@ -373,6 +426,9 @@
       "sourceFile": "photo-20.png",
       "name": "Strawberries, From Above",
       "category": "cakes",
+      "occasions": [
+        "fruit-cream"
+      ],
       "blurb": "Whole strawberries heaped on cream, ringed with white blossom.",
       "alt": "Overhead view of whole strawberries heaped on top of a white cake, surrounded by a ring of small white blossom.",
       "featured": false,
@@ -392,6 +448,9 @@
       "sourceFile": "photo-21.png",
       "name": "BEARly Wait Two-Tier",
       "category": "cakes",
+      "occasions": [
+        "baby"
+      ],
       "blurb": "Two white tiers, pastel spheres, macarons and a fondant bear.",
       "alt": "Two-tier white cake dotted with small gold stars, trimmed with pink, blue and gold spheres and macarons, with a fondant teddy bear seated on the lower tier and a gold baby shower topper on top.",
       "featured": true,
@@ -404,6 +463,518 @@
         768
       ],
       "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwBACdASoUAB0APu1krVAppSQisBgIATAdiWUArAAQ5GPBs4eKCUw4QK+FvpEAAP7v0S5pkUFj8tIf9HeLBnV/+anPdYfkBZN0xhfvvcgFa8sICPlU/a4wyesWOvllQ4gS6qaEvAAAAA=="
+    },
+    {
+      "id": "oh-baby-balloons",
+      "sourceFile": "instagram/ig_DgV-3aPI7qK_1.jpg",
+      "name": "Oh Baby Balloons",
+      "category": "cakes",
+      "occasions": [
+        "baby"
+      ],
+      "blurb": "Two fondant bears, hot-air balloons, pastel spheres and gold lettering.",
+      "alt": "White cream cake on a glass stand with \"Oh Baby\" in gold script, two fondant teddy bears in blue and pink bows on top, paper hot-air balloons and a cluster of pastel blue, pink and gold spheres.",
+      "featured": true,
+      "image": "/img/ig-dgv-3api7qk-1",
+      "width": 1080,
+      "height": 1258,
+      "aspectRatio": 0.8585,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwBACdASoUABcAPu1iqU2ppaOmMAgBMB2JYwDGfB6WCQSBB+P4k7jPioAA/FyFuE3Qm8ltm3NeVHlxcYDCDmBgEZSy5DC+9cJ4/sAAAAA="
+    },
+    {
+      "id": "just-engaged",
+      "sourceFile": "instagram/ig_DgOiMhfjcoB_2.jpg",
+      "name": "Just Engaged",
+      "category": "cakes",
+      "occasions": [
+        "weddings"
+      ],
+      "blurb": "White fading to coral, gold leaf and pearls, pink flowers and a gold topper.",
+      "alt": "Round cake with combed cream that fades from white at the top to coral pink at the base, scattered with gold leaf, pearls and small red hearts, topped with pink and white flowers and a gold \"Just Engaged\" topper.",
+      "featured": true,
+      "image": "/img/ig-dgoimhfjcob-2",
+      "width": 1080,
+      "height": 1440,
+      "aspectRatio": 0.75,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQBACdASoUABsAPu1mrE8ppaQiKA1RMB2JYgC/OEVJ3TmYnzrDhD8kGtBLki+ggAD+y4fh2at2Pz52DM77+VdvvTo+/VV6DBkej5zjjqB6CrLyEp6fBwd7jIeDv/haFqe/pCigw7/BXXRf7wzZUaU2ejOd6Jm0x4iwcTJAAAA="
+    },
+    {
+      "id": "saree-two-tier",
+      "sourceFile": "instagram/ig_DbHqmFdDKgh_1.jpg",
+      "name": "Saree Celebration Two-Tier",
+      "category": "cakes",
+      "occasions": [],
+      "blurb": "Two white tiers, a portrait in a red saree, and a rail of tiny sarees on top.",
+      "alt": "Two-tier white cream cake with an illustrated woman in a red saree on the top tier, a gold rail of miniature folded sarees as a topper, gold pearls, and orange, pink and white flowers around a gold name plaque.",
+      "featured": false,
+      "image": "/img/ig-dbhqmfddkgh-1",
+      "width": 1080,
+      "height": 1440,
+      "aspectRatio": 0.75,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwBACdASoUABsAPu1iq0+ppSOiMBgIATAdiUAXZCdwIxzcq+ijra1PTv62kjsaK4AA/lMoKTj/zNYRHxO4vPgp5wz1zBqiGW0D1tzEKtkuPudvT4120qEogdMcY8QjRWKL/uQuZsaASKmSp2sNbl5bjG/PSEC949R4IfUVctQAAA=="
+    },
+    {
+      "id": "safari-first-birthday",
+      "sourceFile": "instagram/ig_DdnqJjAFRQX_1.jpg",
+      "name": "Safari First Birthday",
+      "category": "cakes",
+      "occasions": [
+        "baby",
+        "kids",
+        "birthdays"
+      ],
+      "blurb": "Two cake tiers with a clear photo tier between them, jungle animals and a gold \"One\".",
+      "alt": "Tall first-birthday cake: two white cake tiers separated by a clear display tier holding family photographs, decorated with fondant jungle animals, green leaves, wooden letters spelling a child's name and a gold \"One\" plaque.",
+      "featured": false,
+      "image": "/img/ig-ddnqjjafrqx-1",
+      "width": 1080,
+      "height": 1437,
+      "aspectRatio": 0.7516,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBQCdASoUABsAPtlepE2oJaOiN/qoAQAbCWMAsOwhv86Vq0DByH1Vuyz4dlibDh7rIAD+xVPiTmzyQ/i6UYaI74P4rtTAe5bP14Vhi/Q3CPIHkCncAYV1CXsIpC5bwq5N6J8IPyiZ37QWBQ5TL66nSOHBNmfDp0MvNp3i/QAAAA=="
+    },
+    {
+      "id": "flower-box-birthday",
+      "sourceFile": "instagram/ig_DbHqzTYDAhM_1.jpg",
+      "name": "Flower Box Birthday",
+      "category": "cakes",
+      "occasions": [
+        "birthdays"
+      ],
+      "blurb": "A white tier lifted on a clear box of flowers, with a gold eleven on top.",
+      "alt": "White cream cake with a child's name in pink letters, raised on a clear acrylic tier filled with pink and orange flowers, topped with a gold number eleven, a happy birthday plaque and a spray of orange flowers.",
+      "featured": false,
+      "image": "/img/ig-dbhqztydahm-1",
+      "width": 1080,
+      "height": 1440,
+      "aspectRatio": 0.75,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBQCdASoUABsAPt1apE2opSOiN/qoARAbiWMAAFvj74W8o1uuhIJA1DqCNmKg7vwAAP7emLBZCYFiq1U2ji2gk5BKDxP3uPpO0n9zNRwFXz8rR9etfZijeCSrMyIYA2oAAA=="
+    },
+    {
+      "id": "blush-arch-birthday",
+      "sourceFile": "instagram/ig_DgVuM5Mo46u_1.jpg",
+      "name": "Blush Arch Birthday",
+      "category": "cakes",
+      "occasions": [
+        "birthdays"
+      ],
+      "blurb": "A half-round cake stood on its edge, pink leaf stencilling, peonies and a gold fan.",
+      "alt": "Half-moon cake standing upright, stencilled in a pink leaf pattern, with white and pink peonies, gold spheres, a gold leaf fan and a round gold \"Happy Birthday\" charm, a name in chocolate letters on the board.",
+      "featured": false,
+      "image": "/img/ig-dgvum5mo46u-1",
+      "width": 1080,
+      "height": 1440,
+      "aspectRatio": 0.75,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwBACdASoUABsAPu1mqk2ppaQiMAgBMB2JYwC/OBQmkISqKQ+09xgpyxSB71Qe/kAA+czWmp7wZdqPJbAn88cpH9m8IUL83/OudR3SKwD08zHYRvQ4qJ+gYrQ3GbsC1oaW8oLElnKmAAAA"
+    },
+    {
+      "id": "golden-drip-congrats",
+      "sourceFile": "instagram/ig_DbHrVWfDBsg_1.jpg",
+      "name": "Golden Drip Congrats",
+      "category": "cakes",
+      "occasions": [],
+      "blurb": "Yellow glaze dripping over white cream, red roses and gold-wrapped chocolates.",
+      "alt": "White cream cake with a glossy yellow glaze dripping down the sides, \"Congrats\" piped in chocolate, a pink rose, red roses and gold-wrapped chocolates on top and at the base.",
+      "featured": false,
+      "image": "/img/ig-dbhrvwfdbsg-1",
+      "width": 1086,
+      "height": 1086,
+      "aspectRatio": 1,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBQCdASoUABQAPu1uq1EppiOiqAqpMB2JZgCdMoSBSBNKJKuZSfy4a/sWoJPqstloVADNM+oJHz5mqe58ecFE+/3ZHfA3XEViPduK9/Jx7limTWXIO7GL/8sNoaiYY9w9u5WtKahjtTpEROOLOZwhbkAAAA=="
+    },
+    {
+      "id": "fresh-fruit-birthday",
+      "sourceFile": "instagram/ig_DbHs7ZjjAoA_1.jpg",
+      "name": "Fresh Fruit Birthday",
+      "category": "cakes",
+      "occasions": [
+        "fruit-cream",
+        "birthdays"
+      ],
+      "blurb": "White cream, a crescent of orange, kiwi, strawberry and blueberries, a piped message.",
+      "alt": "White cream cake seen from above with a crescent of orange slices, kiwi, strawberries, pineapple and blueberries, a yellow drip at the edge and a birthday message piped in chocolate.",
+      "featured": false,
+      "image": "/img/ig-dbhs7zjjaoa-1",
+      "width": 1080,
+      "height": 1440,
+      "aspectRatio": 0.75,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwBACdASoUABsAPu1mqE2ppaOiMAgBMB2JQBadAoY7Hk5DRBt1cYCzrVibOnidAAAA/sPZpc9qgF6Tjty3m/gq4jUYq98oHl8ObOpwZTqe/8GDTzggm74sWO37PX6JnuiYfWUoAXmAAA=="
+    },
+    {
+      "id": "fruit-cascade",
+      "sourceFile": "instagram/ig_DcP8Q9XjUuw_1.jpg",
+      "name": "Fruit Cascade",
+      "category": "cakes",
+      "occasions": [
+        "fruit-cream"
+      ],
+      "blurb": "A waffle cone spilling strawberries, mango, orange and blueberries across white cream.",
+      "alt": "White cream cake with a waffle cone on top spilling a cascade of strawberries, mango, orange segments and blueberries down one side, with white sugar pearls scattered across the top.",
+      "featured": false,
+      "image": "/img/ig-dcp8q9xjuuw-1",
+      "width": 1856,
+      "height": 1856,
+      "aspectRatio": 1,
+      "widths": [
+        480,
+        768,
+        1200,
+        1600
+      ],
+      "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQBACdASoUABQAPu1qqVAppiOiqA1RMB2JQBbfcdgmQe1bJfNLCEPIq5YYUnC/wAD+FHUvh979laLukmWI7+mRpwaSZPkdmH3rafx93RPDO3dsNnv7BFvQ1GMZMUo+4nb9KwvXcAA="
+    },
+    {
+      "id": "one-piece-birthday",
+      "sourceFile": "instagram/ig_DcaXs4Vjp5J_1.jpg",
+      "name": "One Piece Birthday",
+      "category": "cakes",
+      "occasions": [
+        "kids",
+        "birthdays"
+      ],
+      "blurb": "A ship's wheel in chocolate fondant, a swirled blue fruit on top and a rope border.",
+      "alt": "One Piece themed birthday cake in white cream with brown fondant ship's-wheel handles, a rope border, a swirled blue fondant fruit on top, anchor, wanted-poster and straw-hat skull toppers, and a chocolate-lettered birthday message on the board.",
+      "featured": false,
+      "image": "/img/ig-dcaxs4vjp5j-1",
+      "width": 4096,
+      "height": 4096,
+      "aspectRatio": 1,
+      "widths": [
+        480,
+        768,
+        1200,
+        1600
+      ],
+      "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwBACdASoUABQAPtleo02oJaMiN/qoAQAbCWUAw3ATRPW5PHoLnfr4+K6x3nB4AP6UCEHYrxfpUqi/6x/zojJqfLngZKk4fyKbCssHZeFS57pnYMDhVcnXhZ7GCQGGNwiTj4/UhcoaUAYAAAA="
+    },
+    {
+      "id": "block-world-birthday",
+      "sourceFile": "instagram/ig_DbHsMg_jNoV_1.jpg",
+      "name": "Block World Birthday",
+      "category": "cakes",
+      "occasions": [
+        "kids",
+        "birthdays"
+      ],
+      "blurb": "A green fondant top, pixel blocks round the side, game characters and a TNT block.",
+      "alt": "Minecraft themed cake with a green fondant top and a black pixel face, a child's name and the number ten in block letters, squares of green, grey and brown fondant round the side and printed game characters.",
+      "featured": false,
+      "image": "/img/ig-dbhsmg-jnov-1",
+      "width": 1080,
+      "height": 810,
+      "aspectRatio": 1.3333,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JQBadA9LCqqs1RU2s2USOAAD+04iYwLIvSdT5/sB9T2RfO1dv0Ztvzky0My1bSreaUmqKQ4i//YAA"
+    },
+    {
+      "id": "bowling-strike",
+      "sourceFile": "instagram/ig_DgT-wY9B9wt_1.jpg",
+      "name": "Strike! Bowling Birthday",
+      "category": "cakes",
+      "occasions": [
+        "kids",
+        "birthdays"
+      ],
+      "blurb": "Bowling pins, a number twelve and a flaming ball round a tall white cake.",
+      "alt": "Tall white cake with \"Happy Birthday\" in black script, a red band reading \"Strike\" with a flaming bowling ball, and bowling pin, ball and number twelve toppers under a child's name.",
+      "featured": false,
+      "image": "/img/ig-dgt-wy9b9wt-1",
+      "width": 1244,
+      "height": 1244,
+      "aspectRatio": 1,
+      "widths": [
+        480,
+        768,
+        1200
+      ],
+      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACwBACdASoUABQAPu1wsVKppiSiqAgBMB2JYwCuHAklJwCyw2tD4acu179IwXwAAP6mMlP+F3MrhnCsircAhPsIYGHDJpZzgSSbbUfCJvltpGvPsWpeiieavFuyQsKpYZeixQGJT9Esqg0U2rd02gLrDqAAAA=="
+    },
+    {
+      "id": "pastel-unicorn",
+      "sourceFile": "instagram/ig_DcP8sSwDZZg_1.jpg",
+      "name": "Pastel Unicorn",
+      "category": "cakes",
+      "occasions": [
+        "kids",
+        "birthdays"
+      ],
+      "blurb": "A gold horn, a piped mane of pink and lilac rosettes, sprinkles round the base.",
+      "alt": "Unicorn cake in pale cream with a gold spiral horn, gold-lined ears, closed eyelashes, a mane of piped pink, lilac and blue rosettes and a ring of pastel sprinkles at the base.",
+      "featured": false,
+      "image": "/img/ig-dcp8sswdzzg-1",
+      "width": 1080,
+      "height": 1184,
+      "aspectRatio": 0.9122,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACQBACdASoUABYAPuVepk2pJSOiN/VYASAciWMAACiEBw+MIztFul0Q277gHkAA/FmbgWpeetDajuPHdZT3kR+HresZv/TJRNh3m/K+YodwML1PlaEmFydOwnXFw6L7d+EXqSzbwAAAAA=="
+    },
+    {
+      "id": "unicorn-in-bloom",
+      "sourceFile": "instagram/ig_DbHtKglDEGS_1.jpg",
+      "name": "Unicorn in Bloom",
+      "category": "cakes",
+      "occasions": [
+        "kids",
+        "birthdays"
+      ],
+      "blurb": "A gold horn, closed lashes and a mane of paper flowers.",
+      "alt": "White unicorn cake on a glass stand with a gold spiral horn, black closed eyelashes and a mane of pink, orange, purple and gold paper flowers running down one side.",
+      "featured": false,
+      "image": "/img/ig-dbhtkgldegs-1",
+      "width": 1066,
+      "height": 1066,
+      "aspectRatio": 1,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQBACdASoUABQAPu1qrFEppaQiqAqpMB2JYwDA3A9lo+4aHi8ViLdNPCgAAO+CYKw9tGjX6zglWGerHnUAVdRYbBSOP0MEc7O/pwtAyl/II+WCd3AAAA=="
+    },
+    {
+      "id": "rainbow-pop-birthday",
+      "sourceFile": "instagram/ig_DcP9ughDR_U_1.jpg",
+      "name": "Rainbow Pop Birthday",
+      "category": "cakes",
+      "occasions": [
+        "kids",
+        "birthdays"
+      ],
+      "blurb": "Rainbow bubble-popper toppers, bright fondant spheres and a big number eight.",
+      "alt": "White cream cake decorated with rainbow bubble-popper shapes, a heart, an ice-lolly and a number eight, with a child's name in pink and bright fondant spheres on top and at the base.",
+      "featured": false,
+      "image": "/img/ig-dcp9ughdr-u-1",
+      "width": 1080,
+      "height": 1185,
+      "aspectRatio": 0.9114,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBQCdASoUABYAPu1qsFCppaSiqAqpMB2JYgCdMt8A7l2Gim22mp3WO353hrabQud84AD97GpeR59pASqjv/cQ1L87akepYWI6zlIawisiM7eJQOZHNr9qfgGL+37NRRsw6DhwgUprHqIptq8HmqqPbcY4pkASj0lEH7zcgAA="
+    },
+    {
+      "id": "brownie-tower",
+      "sourceFile": "instagram/ig_DgVvO5_o1Un_1.jpg",
+      "name": "Brownie Tower",
+      "category": "cakes",
+      "occasions": [
+        "birthdays"
+      ],
+      "blurb": "Stacked brownies with chocolate drizzle, strawberries and gold-wrapped chocolates.",
+      "alt": "A pyramid of stacked brownie squares drizzled with chocolate, dotted with chocolate kisses, strawberries and gold-wrapped chocolates, with a gold \"Happy Birthday\" topper and a name in chocolate letters on the board.",
+      "featured": false,
+      "image": "/img/ig-dgvvo5-o1un-1",
+      "width": 1080,
+      "height": 1440,
+      "aspectRatio": 0.75,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBQCdASoUABsAPu1qrE8ppiQiMBgIATAdiWMAyjLaQRfYwfuy/+nCZLEAYhSe1it367zwAP3RT/aGXP9X5GU9U7fNzhB3S+wcFfy7EEDZHCGU46paSsoB77etKxim/Id51DlQro9hFvXyC31Cz/FV0+AAAA=="
+    },
+    {
+      "id": "loaded-birthday-brownie",
+      "sourceFile": "instagram/ig_Dglop-mBG5d_1.jpg",
+      "name": "Loaded Birthday Brownie",
+      "category": "cakes",
+      "occasions": [
+        "birthdays"
+      ],
+      "blurb": "A brownie slab under white chocolate, chopped nuts and chocolate bars.",
+      "alt": "Rectangular brownie slab topped with white and milk chocolate drizzle, chopped nuts, pieces of chocolate bar and a round gold \"Happy Birthday\" disc.",
+      "featured": false,
+      "image": "/img/ig-dglop-mbg5d-1",
+      "width": 1310,
+      "height": 1310,
+      "aspectRatio": 1,
+      "widths": [
+        480,
+        768,
+        1200
+      ],
+      "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBQCdASoUABQAPu1qqlAppiOiqA1RMB2JQBdl9eAcmzBlC4zWXgWB5osfk2SdZWiAAP7TN4kBzNeRVHjX4mcxJLzsuz9NalVHP8PMKvxB7Dq+0MWRY74ZIRJUPR2lU8FHTtcv0t1H4EB84CXzkezuaxQAAAAA"
+    },
+    {
+      "id": "chocolate-chunk-cookies",
+      "sourceFile": "instagram/ig_DedKoEBjexE_1.jpg",
+      "name": "Chocolate Chunk Cookies",
+      "category": "cookies",
+      "occasions": [],
+      "blurb": "Golden and crinkled at the edges, with chunks of milk chocolate.",
+      "alt": "A stack of large golden cookies with crinkled edges and chunks of milk chocolate, on a white plate with a green vine border.",
+      "featured": true,
+      "image": "/img/ig-dedkoebjexe-1",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "widths": [
+        480,
+        768,
+        1200
+      ],
+      "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBQCdASoUABQAPu1aqU2ppKOiN/VYATAdiUAY5gHpICMN1bnPVIbFEj0XeBgLdLWPoAD+w/nAkyVk+bCSY1kd7nYvyqM+X9KMOA40Xh5MwujZ5gfkgHiVRBBCSgocaIAAAA=="
+    },
+    {
+      "id": "dark-chocolate-cookies",
+      "sourceFile": "instagram/ig_DcfUqOXDfXu_1.jpg",
+      "name": "Dark Chocolate Cookies",
+      "category": "cookies",
+      "occasions": [],
+      "blurb": "Deep brown, with crackled tops.",
+      "alt": "A pile of dark chocolate cookies with crackled tops on a square white plate.",
+      "featured": false,
+      "image": "/img/ig-dcfuqoxdfxu-1",
+      "width": 4096,
+      "height": 4096,
+      "aspectRatio": 1,
+      "widths": [
+        480,
+        768,
+        1200,
+        1600
+      ],
+      "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQBACdASoUABQAPuVepk2pJSOiN/VYASAciWUAuwAQtceFe9VpRTWBpNaZpipVAAD+039RaBOtDL1EYpfz3A37x4UXOes0NoXUkPzQSpf3ycZpCnMqZxyEH9KrmuABy1J5qOsG8AA="
+    },
+    {
+      "id": "sprinkle-cupcakes",
+      "sourceFile": "instagram/ig_DcP7Ei4DX1u_1.jpg",
+      "name": "Sprinkle Cupcakes",
+      "category": "cupcakes",
+      "occasions": [],
+      "blurb": "Swirled cream and rainbow sprinkles, on a three-tier stand.",
+      "alt": "Cupcakes in paper cases with tall swirls of cream and rainbow sprinkles, arranged on a white three-tier stand.",
+      "featured": true,
+      "image": "/img/ig-dcp7ei4dx1u-1",
+      "width": 1384,
+      "height": 1864,
+      "aspectRatio": 0.7425,
+      "widths": [
+        480,
+        768,
+        1200
+      ],
+      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwBACdASoUABsAPu1oqk8ppiOiKA1RMB2JQBOmUAAhWBpeYNBY8i1G61lwShRlsAAA/o0fsmXxRVeF8Jw8tOxC5AD9NOIir8kej/ELQTVFdAH+TXugSYrromO5T9OXyt2RFiRd9eN4flVm67tosEvXWUgAAA=="
+    },
+    {
+      "id": "blue-drizzle-cake-pops",
+      "sourceFile": "instagram/ig_DbKZE-nDcbX_1.jpg",
+      "name": "Blue Drizzle Cake Pops",
+      "category": "cake-pops",
+      "occasions": [
+        "baby"
+      ],
+      "blurb": "White chocolate cake pops, half drizzled in blue, each wrapped and tied in gold.",
+      "alt": "White chocolate cake pops standing in a foam block, some plain and some drizzled with blue, each wrapped in cellophane with a gold tie.",
+      "featured": false,
+      "image": "/img/ig-dbkze-ndcbx-1",
+      "width": 3024,
+      "height": 3024,
+      "aspectRatio": 1,
+      "widths": [
+        480,
+        768,
+        1200,
+        1600
+      ],
+      "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwBACdASoUABQAPu1kqU2ppaQiMBgMATAdiWUAxNgMMRVj1tUtH0az7YXncIQAAP5oF3S7q3Wk5G1ktAuksbDGo0yoQRjHuyssLTDMD48zCHrVidRfXwS7M1eDfetumKgYAA=="
+    },
+    {
+      "id": "safari-animal-pops",
+      "sourceFile": "instagram/ig_DedK8c-DYFj_1.jpg",
+      "name": "Safari Animal Pops",
+      "category": "cake-pops",
+      "occasions": [
+        "kids"
+      ],
+      "blurb": "Tigers, zebras, giraffes and lions in chocolate, each on a stick and wrapped.",
+      "alt": "Round chocolate-coated pops decorated as tigers, zebras, giraffes and lions, wrapped in cellophane and fanned out in a circle on a white counter.",
+      "featured": false,
+      "image": "/img/ig-dedk8c-dyfj-1",
+      "width": 1080,
+      "height": 1440,
+      "aspectRatio": 0.75,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQBACdASoUABsAPu1eq02ppSQiMBgMATAdiWIAuwBS2Pz3RWMIeXWNkd+3egAA/c6ypNseKcUCaRJq8Up1rnY7kkazfhjE+mXxW6IRrREvaCr3BseVK6sjk9nsaTg/erXm2DWqSEkojwAA"
+    },
+    {
+      "id": "gold-drizzle-strawberries",
+      "sourceFile": "instagram/ig_DglnokfBAgN_1.jpg",
+      "name": "Gold Drizzle Strawberries",
+      "category": "strawberries",
+      "occasions": [],
+      "blurb": "Milk chocolate strawberries with a gold drizzle, boxed in white cups.",
+      "alt": "Seven strawberries dipped in milk chocolate with a fine gold drizzle, each in a white paper cup inside a black tray held in one hand.",
+      "featured": true,
+      "image": "/img/ig-dglnokfbagn-1",
+      "width": 1046,
+      "height": 1046,
+      "aspectRatio": 1,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABwBQCdASoUABQAPu1cqU4ppKOiMBgMATAdiWMArDOOwZc1cCyZus+6IGlDlSt1aJtyIcAAAP60DQEa0e3gjTnc1ToGgB4MWdA/wFfP09wTqh/OD5MPfubhOrcijgF2YpN8XnQAt3MAAA=="
+    },
+    {
+      "id": "dipped-strawberry-pair",
+      "sourceFile": "instagram/ig_DX2F0a-DhO6_2.jpg",
+      "name": "Dark & Drizzled Strawberries",
+      "category": "strawberries",
+      "occasions": [],
+      "blurb": "Two dipped strawberries, one drizzled in gold and one in white.",
+      "alt": "Close view of two chocolate-dipped strawberries in white paper cups, one with a gold drizzle and one with white stripes.",
+      "featured": false,
+      "image": "/img/ig-dx2f0a-dho6-2",
+      "width": 1440,
+      "height": 1440,
+      "aspectRatio": 1,
+      "widths": [
+        480,
+        768,
+        1200
+      ],
+      "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwBACdASoUABQAPt1apU2opSOiN/qoARAbiWcAAEq4EnV4XxOcaGiHyennwAD+5y2LZieR5UqLGjo0hAMIODptr/cyMckvExKtZ9bcZi4PgxsZtJBqZOmoyI57aDeacNQAAA=="
     }
   ]
 }
