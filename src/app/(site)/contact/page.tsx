@@ -1,143 +1,143 @@
 import type { Metadata } from 'next'
+import type { ReactElement } from 'react'
 import Link from 'next/link'
-import { site, serviceArea, telHref } from '@/lib/site'
+import { PageHead } from '@/components/PageHead'
+import { site, telHref, type FaqItem } from '@/lib/site'
 import { Faq } from './Faq'
 import styles from './contact.module.css'
 
 export const metadata: Metadata = {
-  title: 'Contact',
+  title: 'Contact & FAQ',
   description:
-    'How to reach Sannidhi’s Bakery, what we need to know when you enquire, and answers to the questions we get asked most.',
+    'Contact Sannidhi’s Bakery in Frisco, TX, and read answers about lead time, pickup, payment, fresh cream care, toppers and allergens for our custom fresh cream cakes.',
+  alternates: { canonical: '/contact' },
 }
 
-export default function ContactPage() {
-  const area = serviceArea()
+/** The certificate answer is built from the record, so it can never go stale. */
+function certificationItem(): FaqItem | null {
+  const c = site.certification
+  if (!c) return null
+  const until = new Date(c.expires).toLocaleDateString('en-US', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+  return {
+    q: 'Are you food handler certified?',
+    a: `Yes. The person baking your order holds a ${c.name} certificate from ${c.issuer}, certificate number ${c.number}, valid to ${until}.`,
+  }
+}
+
+export default function ContactPage(): ReactElement {
+  const cert = certificationItem()
+  const faq = cert ? [...site.faq, cert] : site.faq
+
+  // The same questions, as structured data, so they can appear in search.
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  }
 
   return (
-    <section className="section">
-      <div className="container">
-        <div className={styles.head}>
-          <h1>Contact</h1>
-          <p>
-            The fastest way to reach us about an order is the custom order form —
-            it asks for everything we need to give you a real answer. For
-            anything else, use whichever of these suits you.
-          </p>
-        </div>
+    <>
+      <script
+        type="application/ld+json"
+        // Serialised from site.json, which only the owner can edit. "<" is
+        // escaped so no answer can close the script element.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
 
-        <div className={styles.layout}>
-          <div className={styles.details}>
-            <div className={styles.detail}>
-              <span className={styles.detailLabel}>Instagram</span>
-              <a
-                href={site.contact.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                @{site.contact.instagram}
-              </a>
+      <PageHead title="Contact & FAQ">
+        <p>
+          For a cake, the request form is the fastest way. It asks for
+          everything we need to give you a real answer. For anything else,
+          message us.
+        </p>
+      </PageHead>
+
+      <section className="section">
+        <div className="container">
+          <div className={styles.layout}>
+            <div className={styles.details}>
+              <h2 className={styles.detailsTitle}>Reach us</h2>
+
+              <dl className={styles.list}>
+                <div className={styles.detail}>
+                  <dt>Instagram</dt>
+                  <dd>
+                    <a
+                      href={site.contact.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      @{site.contact.instagram}
+                    </a>
+                  </dd>
+                </div>
+
+                {site.contact.phone && (
+                  <div className={styles.detail}>
+                    <dt>Phone</dt>
+                    <dd>
+                      <a href={telHref(site.contact.phone)}>{site.contact.phone}</a>
+                    </dd>
+                  </div>
+                )}
+
+                {site.contact.email && (
+                  <div className={styles.detail}>
+                    <dt>Email</dt>
+                    <dd>
+                      <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+                    </dd>
+                  </div>
+                )}
+
+                <div className={styles.detail}>
+                  <dt>Pickup</dt>
+                  <dd>{site.fulfilment.note}</dd>
+                </div>
+
+                {site.hours && (
+                  <div className={styles.detail}>
+                    <dt>Hours</dt>
+                    <dd>{site.hours}</dd>
+                  </div>
+                )}
+
+                {site.payment && (
+                  <div className={styles.detail}>
+                    <dt>Payment</dt>
+                    <dd>
+                      {site.paymentTerms} {site.payment}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+
+              <Link href="/custom-orders" className="btn btn--large" data-primary-cta>
+                Request a cake
+              </Link>
             </div>
 
-            {/* TODO(owner): email, phone, hours and service area all live in
-                src/content/site.json. Anything not supplied is shown as
-                outstanding rather than filled with a placeholder. */}
-            <div className={styles.detail}>
-              <span className={styles.detailLabel}>Email</span>
-              {site.contact.email ? (
-                <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-              ) : (
-                <span className={styles.pending}>Not published yet</span>
-              )}
+            <div id="faq" className={styles.faqWrap}>
+              <span className="ornament" aria-hidden="true">
+                <span />
+              </span>
+              <h2 className={styles.faqTitle}>Questions we get asked</h2>
+              <Faq items={faq} />
             </div>
-
-            <div className={styles.detail}>
-              <span className={styles.detailLabel}>Phone</span>
-              {site.contact.phone ? (
-                <a href={telHref(site.contact.phone)}>{site.contact.phone}</a>
-              ) : (
-                <span className={styles.pending}>Not published yet</span>
-              )}
-            </div>
-
-            <div className={styles.detail}>
-              <span className={styles.detailLabel}>Hours</span>
-              {site.hours ? (
-                <span>{site.hours}</span>
-              ) : (
-                <span className={styles.pending}>Not published yet</span>
-              )}
-            </div>
-
-            <div className={styles.detail}>
-              <span className={styles.detailLabel}>Service area</span>
-              {area ? (
-                <span>{area}</span>
-              ) : (
-                <span className={styles.pending}>Not published yet</span>
-              )}
-            </div>
-
-            <div className={styles.detail}>
-              <span className={styles.detailLabel}>Collection</span>
-              <span>{site.fulfilment.note}</span>
-            </div>
-
-            {site.payment && (
-              <div className={styles.detail}>
-                <span className={styles.detailLabel}>Payment</span>
-                <span>{site.payment}</span>
-              </div>
-            )}
-
-            {site.certification && (
-              <div className={styles.detail}>
-                <span className={styles.detailLabel}>Food handler</span>
-                <span>
-                  {site.certification.name} certified &middot;{' '}
-                  {site.certification.number}
-                </span>
-              </div>
-            )}
-
-            <Link href="/custom-orders" className={`btn ${styles.cta}`}>
-              Start a custom order
-            </Link>
-          </div>
-
-          <div className={styles.faqWrap}>
-            <h2 className={styles.faqTitle}>Questions we get asked</h2>
-            <Faq />
           </div>
         </div>
-
-        {/*
-          A servings guide belongs here and is genuinely useful — size against
-          number of people. It is not built with invented numbers. Add the real
-          figures to src/content/site.json → servingsGuide and render them here.
-          See CONTENT-TODO.md item 6.
-        */}
-        {site.servingsGuide.length > 0 && (
-          <div className={styles.servings}>
-            <h2>Sizes and servings</h2>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th scope="col">Size</th>
-                  <th scope="col">Serves</th>
-                </tr>
-              </thead>
-              <tbody>
-                {site.servingsGuide.map((row) => (
-                  <tr key={row.size}>
-                    <th scope="row">{row.size}</th>
-                    <td>{row.servings}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

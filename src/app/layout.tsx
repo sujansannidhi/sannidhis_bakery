@@ -12,21 +12,22 @@ import { site } from '@/lib/site'
  * business framing an internal tool.
  */
 
-// TODO(owner): set the domain in src/content/site.json so canonical URLs, the
-// sitemap and OG tags point at the real site.
+// The domain lives in src/content/site.json. Canonical URLs, the sitemap and
+// Open Graph tags are all built from it.
 const base = site.domain ? `https://${site.domain}` : undefined
 
 export const metadata: Metadata = {
   metadataBase: base ? new URL(base) : undefined,
   title: {
-    default: "Sannidhi's Bakery — custom cakes, cookies and cake pops",
+    default: "Sannidhi's Bakery — custom fresh cream cakes in Frisco, TX",
     template: "%s — Sannidhi's Bakery",
   },
   description:
-    'Custom cakes, cookies, cake pops and chocolate-covered strawberries, made to order from our home kitchen in Texas. Pickup only.',
+    'Custom fresh cream cakes in Frisco, TX, made by hand in our home kitchen by a mother and son. Birthdays, baby showers, engagements and kids’ themes. Pickup only.',
   openGraph: {
     type: 'website',
     siteName: "Sannidhi's Bakery",
+    locale: 'en_US',
     images: ['/img/photo-03-1200.jpg'],
   },
   robots: { index: true, follow: true },
