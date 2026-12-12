@@ -9,6 +9,60 @@ permanently.** Every change is tracked, and anything can be undone.
 
 ---
 
+## The 2026 remodel, in short
+
+The public site was remodelled on the `remodel` branch ("royal homemade": deep
+currant bands, thin gold rules, cream paper). What is new:
+
+| Page | Address | What it is for |
+| --- | --- | --- |
+| Home | `/` | Hero, why us, six featured cakes, occasions, how ordering works, build your cake, story, small bakes, final call to request |
+| Gallery | `/gallery` | Every photo, filtered by occasion and by type. `/menu` now redirects here |
+| Pricing & menu | `/pricing` | Starting prices, serving sizes, cream, flavors, fillings, toppers |
+| Request a cake | `/custom-orders` | The inquiry form. Nothing is bought on the site |
+| Our story | `/about` | The story, the kitchen, the cottage food note |
+| Contact & FAQ | `/contact` | Phone, email, Instagram, pickup, hours, and the questions |
+
+**Everything a customer reads about prices and policy lives in
+`src/content/site.json`**: `prices` (sizes, serving counts, starting prices,
+buttercream and premium filling upcharges), `cream`, `flavors`, `fillings`,
+`toppers`, `paymentTerms`, `faq`, `occasions`, `whyUs`, `orderSteps`, and
+`home.featured` (the six cakes on the home page, by product id). Change it
+there and every page follows.
+
+**Occasions on photos.** Each product in `src/content/products.json` has an
+`occasions` list. The ids are `birthdays`, `baby`, `weddings`, `kids` and
+`fruit-cream`. The gallery filters use them.
+
+**Instagram photos.** The originals are in `assets/instagram/`. A product uses
+one with `"sourceFile": "instagram/<file name>.jpg"`. Then run
+`npm run build:images`, which only builds what is missing.
+
+**After publishing, run `npm run migrate:content` once.** The live site reads
+products from the database, and the new photos and occasion tags only reach it
+through that command.
+
+**Linting.** `npm run lint` now runs ESLint directly (`eslint.config.mjs`).
+Next.js 16 removed the old `next lint` command, so the script had stopped
+working.
+
+### The 3D cake
+
+The home page hero can show a 3D cake that turns as you scroll. It switches on
+by itself when this file exists:
+
+```
+public/models/cake.glb
+```
+
+- Export as binary glTF (`.glb`), under about 5 MB, with Draco or Meshopt
+  compression. Any size or origin is fine: the site centres and scales it.
+- No file, no WebGL, or "reduce motion" switched on: the hero shows the photo
+  named in `site.json` → `hero.poster` instead. It is never blank.
+- The photo always loads first, and the 3D code is only downloaded when a
+  model exists.
+- After adding or removing the file, restart `npm run dev` (or redeploy).
+
 ## Before you start (once per computer)
 
 You need Node.js. Check whether you already have it:
@@ -63,7 +117,7 @@ Open **`src/content/products.json`**. Each product looks like this:
 | `blurb` | The one line under the name. Keep it under about 14 words — longer and it gets cut off |
 | `category` | One of `cakes`, `cookies`, `cake-pops`, `strawberries` |
 | `alt` | The description read aloud to blind visitors, and what Google reads. Describe **the actual photo** |
-| `featured` | `true` puts it in the running for the home page row, `false` keeps it to the menu only |
+| `featured` | `true` puts it in the running for the home page row, `false` keeps it to the gallery only |
 
 **Do not edit** `image`, `width`, `height`, `aspectRatio`, `widths` or `lqip`.
 Those are measured from the photos automatically and will be overwritten.

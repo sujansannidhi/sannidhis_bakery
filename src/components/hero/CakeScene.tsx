@@ -1,7 +1,7 @@
 'use client'
 
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactElement } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { Box3, MathUtils, Vector3, type Group } from 'three'
 
@@ -12,8 +12,12 @@ type Props = {
   onReady: () => void
 }
 
-/** The model is scaled so its largest side is this many world units. */
-const FIT = 2.3
+/**
+ * How much of the frame the model may fill, as a share of the visible width
+ * and height. Below 1 so it has air around it and room to come closer on
+ * scroll without touching the arch.
+ */
+const FILL = 0.7
 
 /**
  * The cake itself. Whatever size and origin the GLB was exported with, it is
@@ -30,13 +34,19 @@ function Cake({ src, getProgress, onReady }: Props): ReactElement {
   const group = useRef<Group>(null)
   const eased = useRef(0)
 
+  // The visible area at the model's depth, in world units. It changes with
+  // the shape of the frame, so a wide cake still fits a narrow phone arch.
+  const viewport = useThree((state) => state.viewport)
+
   const { scale, offset } = useMemo(() => {
     const box = new Box3().setFromObject(scene)
     const size = box.getSize(new Vector3())
     const centre = box.getCenter(new Vector3())
-    const largest = Math.max(size.x, size.y, size.z) || 1
-    return { scale: FIT / largest, offset: centre.multiplyScalar(-1) }
-  }, [scene])
+    // The cake turns, so its footprint is whichever of width and depth is larger.
+    const across = Math.max(size.x, size.z) || 1
+    const fit = Math.min((viewport.width * FILL) / across, (viewport.height * FILL) / (size.y || 1))
+    return { scale: fit, offset: centre.multiplyScalar(-1) }
+  }, [scene, viewport.width, viewport.height])
 
   useEffect(() => {
     onReady()

@@ -73,10 +73,6 @@
   border-radius: inherit;
 }
 
-.poster img {
-  animation: posterSettle 1100ms var(--ease-out-expo) both;
-}
-
 /* The 3D cake sits exactly over the photograph and fades in once it has
    something to show. Until then the photograph is what you see. */
 .canvas {
@@ -212,8 +208,3 @@
   }
 }
 
-@keyframes posterSettle {
-  from {
-    transform: scale(1.07);
-  }
-}

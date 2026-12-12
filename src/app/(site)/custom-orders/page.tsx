@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Suspense, type ReactElement } from 'react'
+import type { ReactElement } from 'react'
 import { OrderForm } from './OrderForm'
 import { PageHead } from '@/components/PageHead'
 import { Photo } from '@/components/Photo'
@@ -46,9 +46,7 @@ export default async function RequestPage(): Promise<ReactElement> {
         <div className="container">
           <div className={styles.layout}>
             <div className={styles.formColumn}>
-              <Suspense fallback={null}>
-                <OrderForm products={allProducts} categories={allCategories} />
-              </Suspense>
+              <OrderForm products={allProducts} categories={allCategories} />
             </div>
 
             <aside className={styles.aside} aria-label="Good to know">

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Suspense, type ReactElement } from 'react'
+import type { ReactElement } from 'react'
 import { GalleryBrowser } from './GalleryBrowser'
 import { PageHead } from '@/components/PageHead'
 import { categories, products } from '@/lib/products'
@@ -26,14 +26,11 @@ export default async function GalleryPage(): Promise<ReactElement> {
 
       <section className="section">
         <div className="container">
-          {/* The filters live in the URL, which a client component reads. */}
-          <Suspense fallback={null}>
-            <GalleryBrowser
-              products={allProducts}
-              categories={allCategories}
-              occasions={site.occasions}
-            />
-          </Suspense>
+          <GalleryBrowser
+            products={allProducts}
+            categories={allCategories}
+            occasions={site.occasions}
+          />
         </div>
       </section>
     </>

@@ -1,7 +1,7 @@
 'use client'
 
-import { useRef, useState, type FormEvent, type ReactElement, type ReactNode } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { Suspense, useCallback, useRef, useState, type FormEvent, type ReactElement, type ReactNode } from 'react'
+import { UrlQuery } from '@/components/UrlQuery'
 import { submitOrder } from '@/lib/submit-order'
 import { site, dollars } from '@/lib/site'
 import type { Category, Product } from '@/lib/content'
@@ -62,8 +62,10 @@ export function OrderForm({
   products: Product[]
   categories: Category[]
 }): ReactElement {
-  const params = useSearchParams()
-  const requestedProduct = products.find((p) => p.id === params.get('product'))
+  // ?product=… arrives from a gallery photo. It is read after the page loads,
+  // so the form itself is in the HTML from the start.
+  const [requestedId, setRequestedId] = useState<string | null>(null)
+  const requestedProduct = products.find((p) => p.id === requestedId)
 
   const cakeCategory = categories.find((c) => c.id === 'cakes')?.name ?? 'Cakes'
   const startCategory =
@@ -86,6 +88,18 @@ export function OrderForm({
   const exportRef = useRef<HTMLDivElement | null>(null)
 
   const isCake = category === cakeCategory
+
+  const onQuery = useCallback(
+    (query: string): void => {
+      const id = new URLSearchParams(query).get('product')
+      const product = products.find((p) => p.id === id)
+      if (!product) return
+      setRequestedId(product.id)
+      const name = categories.find((c) => c.id === product.category)?.name
+      if (name) setCategory(name)
+    },
+    [products, categories]
+  )
 
   const [inspirationUrl, setInspirationUrl] = useState<string | null>(null)
   const [uploading, setUploading] = useState(false)
@@ -257,6 +271,9 @@ export function OrderForm({
 
   return (
     <form className={styles.form} onSubmit={onSubmit} noValidate>
+      <Suspense fallback={null}>
+        <UrlQuery onChange={onQuery} />
+      </Suspense>
       {requestedProduct && (
         <p className={styles.startedFrom}>
           Starting from <strong>{requestedProduct.name}</strong>. Tell us what
@@ -447,7 +464,7 @@ export function OrderForm({
                 starting at <strong>{dollars(chosenSize.from + extra)}</strong>
               </span>
               <span>
-                For a {chosenSize.size} cake in {cream.toLowerCase()}. We quote
+                {chosenSize.size} cake in {cream.toLowerCase()}. We quote
                 the final price for your design.
               </span>
             </p>

@@ -14,7 +14,8 @@ const FULL = process.argv.includes('--full')
 
 const PAGES = [
   { slug: 'home', url: '/' },
-  { slug: 'menu', url: '/menu' },
+  { slug: 'gallery', url: '/gallery' },
+  { slug: 'pricing', url: '/pricing' },
   { slug: 'custom-orders', url: '/custom-orders' },
   { slug: 'about', url: '/about' },
   { slug: 'contact', url: '/contact' },

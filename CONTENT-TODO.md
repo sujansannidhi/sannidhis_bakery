@@ -7,6 +7,31 @@ Most of the original list is now done. What follows is what genuinely remains.
 
 ---
 
+## After the 2026 remodel — what the site still needs from you
+
+1. **Reviews.** The home page has a reviews section that stays hidden until
+   there is at least one. Add real ones in the admin area (Reviews). Never
+   invented ones.
+2. **A 3D cake model.** Save it as `public/models/cake.glb` (see README, "The
+   3D cake"). Until then the hero shows the red rose two-tier photo.
+3. **A sharper kitchen photo, ideally with you in it.** The current one is an
+   empty kitchen. A photo of the two of you baking would do far more.
+4. **Check these photos are OK to show.** Some cakes show a customer's name or
+   photos of their family (for example Safari First Birthday, Gold Leaf &
+   Bears, Flower Box Birthday). Remove any the customer would not want public.
+5. **Safari First Birthday reads as three levels.** We say two tiers is the
+   maximum. Either remove that photo or be ready for people to ask for it.
+6. **Brownies.** The brownie tower and birthday brownie are filed under cakes.
+   Say if you want a brownies category.
+7. **Two cakes have no occasion tag** (Saree Celebration, Golden Drip
+   Congrats), so they only show under "All".
+8. **Prices and wording.** Starting prices, upcharges and the FAQ answers were
+   written from your brief. Read them once on `/pricing` and `/contact` and
+   correct anything in `src/content/site.json`.
+9. **35 Instagram photos are not on the site.** They are other angles of cakes
+   already shown, or promo graphics. They are in `assets/instagram/` if you
+   want any added.
+
 ## Done
 
 - **Business facts** — Frisco, the DFW service area, 4–7 day lead times with a

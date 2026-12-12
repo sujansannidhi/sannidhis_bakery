@@ -48,7 +48,7 @@ export function Hero({ headline, promise, poster, facts }: Props): ReactElement 
                 image={poster.image}
                 alt={poster.alt}
                 className={styles.poster}
-                sizes="(min-width: 900px) 40vw, 78vw"
+                sizes="(min-width: 900px) 40vw, 270px"
                 ratio={0.8}
                 focal="center 42%"
                 priority

@@ -1,8 +1,9 @@
 'use client'
 
-import { useCallback, useMemo, type ReactElement } from 'react'
+import { Suspense, useCallback, useMemo, useState, type ReactElement } from 'react'
 import Link from 'next/link'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
+import { UrlQuery } from '@/components/UrlQuery'
 import { Photo } from '@/components/Photo'
 import { ProductModal } from '@/components/ProductModal'
 import type { Category, Product } from '@/lib/content'
@@ -33,7 +34,9 @@ type Props = {
 export function GalleryBrowser({ products, categories, occasions }: Props): ReactElement {
   const router = useRouter()
   const pathname = usePathname()
-  const params = useSearchParams()
+  // Starts empty (everything shown), then follows the address bar.
+  const [query, setQuery] = useState('')
+  const params = useMemo(() => new URLSearchParams(query), [query])
 
   const occasion = params.get('occasion') ?? 'all'
   const type = params.get('type') ?? 'all'
@@ -74,6 +77,10 @@ export function GalleryBrowser({ products, categories, occasions }: Props): Reac
 
   return (
     <>
+      <Suspense fallback={null}>
+        <UrlQuery onChange={setQuery} />
+      </Suspense>
+
       <div className={styles.filters}>
         <FilterRow
           label="Occasion"
@@ -111,7 +118,7 @@ export function GalleryBrowser({ products, categories, occasions }: Props): Reac
         </div>
       ) : (
         <ul className={styles.grid}>
-          {visible.map((product, i) => (
+          {visible.map((product) => (
             <li key={product.id} className={styles.item}>
               <button
                 type="button"
@@ -123,7 +130,6 @@ export function GalleryBrowser({ products, categories, occasions }: Props): Reac
                   alt={product.alt}
                   className={styles.itemPhoto}
                   sizes="(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 46vw"
-                  priority={i === 0}
                 />
                 <span className={styles.itemName}>{product.name}</span>
               </button>

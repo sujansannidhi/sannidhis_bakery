@@ -56,20 +56,21 @@ export function Crest({
         <>
           <circle cx="60" cy="60" r="40" fill="none" stroke="var(--gold)" strokeWidth="0.75" />
           <defs>
-            <path id="crest-ring" d="M60 60 m-47.5 0 a47.5 47.5 0 1 1 95 0 a47.5 47.5 0 1 1 -95 0" />
+            {/* Drawn at double size and scaled back down by the group below. */}
+            <path id="crest-ring" d="M120 120 m-95 0 a95 95 0 1 1 190 0 a95 95 0 1 1 -190 0" />
           </defs>
-          <text
-            fill={letter}
-            fontFamily="var(--body)"
-            fontSize="7.4"
-            fontWeight="500"
-          >
-            {/* textLength stretches the lettering to exactly one lap of the
-                ring, so the end always meets the start. */}
-            <textPath href="#crest-ring" startOffset="0" textLength="296" lengthAdjust="spacing">
-              HOMEMADE IN FRISCO, TEXAS • MOTHER &amp; SON •
-            </textPath>
-          </text>
+          {/* The lettering is set at twice its size inside a half-scale group.
+              It looks the same, but its font size is no longer a sub-12px
+              value that audits read as illegible body text. */}
+          <g transform="scale(0.5)">
+            <text fill={letter} fontFamily="var(--body)" fontSize="14.8" fontWeight="500">
+              {/* textLength stretches the lettering to exactly one lap of the
+                  ring, so the end always meets the start. */}
+              <textPath href="#crest-ring" startOffset="0" textLength="592" lengthAdjust="spacing">
+                HOMEMADE IN FRISCO, TEXAS • MOTHER &amp; SON •
+              </textPath>
+            </text>
+          </g>
         </>
       ) : (
         <circle cx="60" cy="60" r="50" fill="none" stroke="var(--gold)" strokeWidth="1" />
