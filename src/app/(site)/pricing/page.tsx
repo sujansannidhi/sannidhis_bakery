@@ -99,13 +99,17 @@ export default async function PricingPage(): Promise<ReactElement> {
                 {site.cream.map((cream) => (
                   <div key={cream.id}>
                     <dt>{cream.name}</dt>
-                    <dd>{cream.upcharge ?? 'Included'}</dd>
+                    <dd>
+                      {cream.upcharge ? `from +${dollars(site.prices.buttercream.single)}` : 'Included'}
+                    </dd>
                   </div>
                 ))}
               </dl>
               <p>
                 Fresh cream is what we are known for. It is light and not too
-                sweet. Buttercream is firmer and sweeter.
+                sweet. Buttercream is firmer and sweeter. It is{' '}
+                +{dollars(site.prices.buttercream.single)} on a single tier and{' '}
+                +{dollars(site.prices.buttercream.twoTier)} on a two-tier.
               </p>
             </div>
 

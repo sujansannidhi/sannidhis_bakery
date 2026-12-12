@@ -53,13 +53,9 @@
     padding: var(--s-40) var(--s-24) var(--s-40);
   }
 
-  /* The middle card stands a little taller: three cards, not three clones. */
+  /* The middle card is the one about fresh cream, so it carries the color. */
   .whyCard:nth-child(2) {
     background: var(--currant);
-    margin-block: calc(var(--s-16) * -1);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
   }
 
   .whyCard:nth-child(2) .whyTitle {

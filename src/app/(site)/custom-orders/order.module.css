@@ -226,6 +226,13 @@
   margin-top: 4px;
 }
 
+/* An odd one out takes the whole row on a phone instead of sitting alone. */
+@media (max-width: 639px) {
+  .choiceGrid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (min-width: 640px) {
   .choiceGrid {
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

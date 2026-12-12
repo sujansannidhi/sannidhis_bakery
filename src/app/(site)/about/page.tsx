@@ -3,7 +3,6 @@ import type { ReactElement } from 'react'
 import Link from 'next/link'
 import { PageHead } from '@/components/PageHead'
 import { Photo } from '@/components/Photo'
-import { Crest } from '@/components/Crest'
 import { site } from '@/lib/site'
 import { KITCHEN_ALT, KITCHEN_IMAGE } from '@/lib/kitchen'
 import { byIdOrNull } from '@/lib/products'
@@ -134,7 +133,6 @@ export default async function AboutPage(): Promise<ReactElement> {
 
       <section className={`section band ${styles.final}`}>
         <div className={`container ${styles.finalInner}`}>
-          <Crest size={96} variant="seal" on="currant" />
           <h2>We would love to bake for you.</h2>
           <Link
             href="/custom-orders"

@@ -6,7 +6,6 @@ import { KITCHEN_ALT, KITCHEN_IMAGE } from '@/lib/kitchen'
 import { Photo } from '@/components/Photo'
 import { Reveal } from '@/components/Reveal'
 import { Reviews } from '@/components/Reviews'
-import { Crest } from '@/components/Crest'
 import { Hero } from '@/components/hero/Hero'
 import { CakeGlyph } from '@/components/CakeGlyph'
 import { getReviews } from '@/lib/content'
@@ -369,7 +368,6 @@ export default async function HomePage(): Promise<ReactElement> {
       {/* ── 10. Final call ──────────────────────────────────────────────── */}
       <section className={`section band ${styles.final}`}>
         <div className={`container ${styles.finalInner}`}>
-          <Crest size={96} variant="seal" on="currant" />
           <h2>Tell us about your moment.</h2>
           <p>
             Send the date and your idea. We reply with a design and a price

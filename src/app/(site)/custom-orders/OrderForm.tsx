@@ -376,7 +376,7 @@ export function OrderForm({
               ...site.prices.sizes.map((s) => ({
                 value: s.size,
                 title: s.size,
-                note: `Serves ${s.serves} · from ${dollars(s.from)}`,
+                note: `Serves ${s.serves} · from ${dollars(s.from)}`,
               })),
               { value: NOT_SURE, title: 'Not sure', note: 'Tell us how many people. We will suggest a size.' },
             ]}
