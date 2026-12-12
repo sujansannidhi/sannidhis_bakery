@@ -1,0 +1,28 @@
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  padding: 10px var(--margin) calc(10px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--gold);
+  transition: transform 300ms var(--ease-out-quart);
+}
+
+.bar[data-hidden='true'] {
+  transform: translateY(110%);
+}
+
+.button {
+  width: 100%;
+  min-height: 52px;
+  font-size: var(--t-17);
+}
+
+/* Desktop has the header button in view at all times. */
+@media (min-width: 900px) {
+  .bar {
+    display: none;
+  }
+}

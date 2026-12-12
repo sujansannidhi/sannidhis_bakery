@@ -1,0 +1,44 @@
+.head {
+  position: relative;
+  padding-block: var(--s-64) var(--s-40);
+}
+
+/* The keyline frame: a gold rule set a little inside the band's edge. */
+.head::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--gold-soft);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .head {
+    padding-block: var(--s-104) var(--s-64);
+  }
+
+  .head::before {
+    inset: 16px;
+  }
+}
+
+.inner {
+  position: relative;
+}
+
+.title {
+  font-size: var(--t-76);
+  max-width: 16ch;
+}
+
+.lede {
+  margin-top: var(--s-24);
+  font-size: var(--t-21);
+  line-height: 1.5;
+  max-width: 56ch;
+  color: var(--paper-soft);
+}
+
+.lede p + p {
+  margin-top: var(--s-16);
+}

@@ -15,13 +15,15 @@ export function StructuredData() {
     '@type': 'Bakery',
     name: site.name,
     description:
-      'Custom cakes, cookies, cake pops and chocolate-covered strawberries, made to order from a home kitchen.',
+      'Custom fresh cream cakes in Frisco, TX, made by hand in a home kitchen by a mother and son. Also cookies, cake pops, cupcakes and chocolate-covered strawberries. Pickup only.',
+    servesCuisine: 'Custom cakes',
     sameAs: [site.contact.instagramUrl],
     priceRange: '$$',
   }
 
   if (site.domain) {
     data.url = `https://${site.domain}`
+    data.hasMenu = `https://${site.domain}/pricing`
     data.image = `https://${site.domain}/img/photo-03-1200.jpg`
   }
   if (site.contact.phone) data.telephone = site.contact.phone

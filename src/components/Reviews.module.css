@@ -34,7 +34,7 @@
 
 .quote::before {
   content: '\201C';
-  color: var(--gold);
+  color: var(--currant);
   font-size: 1.4em;
   line-height: 0;
   margin-right: 0.05em;
@@ -49,15 +49,12 @@
 }
 
 .name {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: var(--t-15);
+  font-weight: 500;
   color: var(--ink);
 }
 
 .occasion {
-  font-family: var(--mono);
   font-size: var(--t-13);
   letter-spacing: 0.06em;
   /* --stone fails 4.5:1 on the --shelf band this section sits on; --ink passes. */

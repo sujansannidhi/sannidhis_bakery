@@ -1,130 +1,114 @@
 .footer {
-  background: var(--paper);
-  border-top: 1px solid var(--hairline);
   padding-block: var(--s-64) var(--s-40);
+  border-top: 1px solid var(--gold);
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-24);
+  text-align: center;
+  padding-bottom: var(--s-40);
+  border-bottom: 1px solid var(--gold-soft);
+}
+
+.seal {
+  width: 132px;
+  height: 132px;
+}
+
+.promise {
+  font-family: var(--display);
+  font-size: var(--t-27);
+  line-height: 1.2;
+  font-variation-settings: 'SOFT' 80, 'WONK' 0, 'opsz' 36;
+  letter-spacing: -0.01em;
+  max-width: 22ch;
+}
+
+.footer .promise {
+  color: var(--paper);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-40);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-40) var(--s-24);
+  padding-block: var(--s-40);
 }
 
-@media (min-width: 640px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
+/* On a phone the two short link lists share a row; the two with longer lines
+   (pickup, contact) each take the full width so an email never breaks. */
+@media (max-width: 859px) {
+  .grid > :nth-child(n + 3) {
+    grid-column: 1 / -1;
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 860px) {
   .grid {
-    grid-template-columns: 1.4fr repeat(3, 1fr);
-    gap: var(--gutter);
+    grid-template-columns: 1fr 1fr 1.4fr 1.4fr;
+    gap: var(--s-40);
   }
-}
-
-.brandName {
-  font-family: var(--display);
-  font-size: var(--t-27);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  font-variation-settings: 'SOFT' 90, 'WONK' 1, 'opsz' 48;
-  color: var(--currant);
-  margin-bottom: var(--s-16);
-}
-
-.brandNote {
-  font-size: var(--t-15);
-  color: var(--stone);
-  max-width: 34ch;
 }
 
 .groupTitle {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--stone);
-  margin-bottom: var(--s-16);
+  font-family: var(--body);
+  font-size: var(--t-15);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: var(--paper);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--gold-soft);
 }
 
 .list {
   list-style: none;
   padding: 0;
-  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--s-8);
+  gap: 2px;
+  font-size: var(--t-15);
+  color: var(--paper-soft);
 }
 
-.list a,
-.list span {
-  font-size: var(--t-15);
-  color: var(--ink);
+.list li {
+  padding-block: 5px;
+  overflow-wrap: anywhere;
+}
+
+.list a {
+  display: inline-block;
+  padding-block: 6px;
+  margin-block: -6px;
   text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
+  border-bottom: 1px solid transparent;
 }
 
 .list a:hover {
-  color: var(--currant);
-  text-decoration: underline;
+  color: #fff;
+  border-bottom-color: var(--gold);
 }
 
-.pending {
-  color: var(--stone);
-  font-style: italic;
-}
-
-.leadNote {
-  margin-top: var(--s-64);
+.base {
   padding-top: var(--s-24);
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--gold-soft);
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-16) var(--s-40);
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.leadNote p {
-  font-family: var(--mono);
+  flex-direction: column;
+  gap: var(--s-8);
   font-size: var(--t-13);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--stone);
-  margin: 0;
-}
-
-.adminLink {
-  margin: var(--s-24) 0 0;
-  text-align: center;
-  font-size: var(--t-13);
-  font-style: italic;
-}
-
-.adminLink a {
-  color: var(--stone);
-  text-decoration: none;
-  /* A real 44px target even though it is small type. */
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding-inline: var(--s-16);
-}
-
-.adminLink a:hover {
-  color: var(--currant);
-  text-decoration: underline;
-}
-
-.disclosure {
-  margin: var(--s-24) 0 0;
-  padding-top: var(--s-16);
-  border-top: 1px solid var(--hairline);
-  font-size: var(--t-13);
-  color: var(--stone);
-  max-width: 70ch;
   line-height: 1.5;
+}
+
+.disclosure,
+.legal {
+  max-width: 80ch;
+}
+
+.footer .admin {
+  color: var(--paper-soft);
+  margin-left: 6px;
 }

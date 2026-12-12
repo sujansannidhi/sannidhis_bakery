@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Home hero.
+
+   A deep currant stage. The photograph (or the 3D cake over it) sits in an
+   arched frame with a gold keyline; the headline and the one button sit on the
+   currant. On phones the frame is above the words and sized from the viewport
+   height, so the button is always inside the first screen.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  /* A soft glow behind the cake, in the band's own hue. */
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(110, 31, 50, 0.9), transparent 70%),
+    var(--currant-deep);
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--header-h) - var(--strip-h));
+  padding-block: var(--s-24) var(--s-40);
+}
+
+/*
+  With a 3D model present the hero is one and a half screens tall and its stage
+  sticks, so there is scroll distance for the cake to turn through. Only when
+  motion is welcome: otherwise the hero keeps its ordinary height.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-model='true'] {
+    height: 150svh;
+  }
+
+  .hero[data-model='true'] .stage {
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100svh - var(--header-h));
+    min-height: 0;
+  }
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-24);
+  align-items: center;
+}
+
+/* ── The framed photograph ───────────────────────────────────────────────── */
+
+.visual {
+  display: flex;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: clamp(220px, 40svh, 400px);
+  aspect-ratio: 0.8;
+  border-radius: var(--r-arch) var(--r-arch) 0 0;
+  /* The keyline: gold, offset outside the photograph. */
+  outline: 1px solid var(--gold);
+  outline-offset: 7px;
+  animation: frameIn 900ms var(--ease-out-expo) both;
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.poster img {
+  animation: posterSettle 1100ms var(--ease-out-expo) both;
+}
+
+/* The 3D cake sits exactly over the photograph and fades in once it has
+   something to show. Until then the photograph is what you see. */
+.canvas {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  opacity: 0;
+  background:
+    radial-gradient(80% 60% at 50% 45%, #8a2b43, var(--currant-deep) 75%);
+  transition: opacity 700ms ease;
+  pointer-events: none;
+}
+
+.canvas[data-ready='true'] {
+  opacity: 1;
+}
+
+/* ── The words ───────────────────────────────────────────────────────────── */
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2rem, 1.2rem + 4vw, 4.5rem);
+  line-height: 1.04;
+  max-width: 15ch;
+  animation: rise 700ms var(--ease-out-expo) 120ms both;
+}
+
+.promise {
+  margin-top: var(--s-16);
+  font-size: var(--t-17);
+  line-height: 1.45;
+  max-width: 34ch;
+  animation: rise 700ms var(--ease-out-expo) 200ms both;
+}
+
+.cta {
+  margin-top: var(--s-24);
+  width: 100%;
+  max-width: 340px;
+  animation: rise 700ms var(--ease-out-expo) 280ms both;
+}
+
+.facts {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--s-24);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 0;
+  font-size: var(--t-13);
+  color: var(--paper-soft);
+  animation: rise 700ms var(--ease-out-expo) 360ms both;
+}
+
+.facts li {
+  padding-inline: 9px;
+  white-space: nowrap;
+}
+
+@media (min-width: 420px) {
+  .facts li {
+    padding-inline: 12px;
+  }
+}
+
+.facts li + li {
+  border-left: 1px solid var(--gold-soft);
+}
+
+/* ── Wide screens: words left, frame right ───────────────────────────────── */
+
+@media (min-width: 900px) {
+  .stage {
+    padding-block: var(--s-40);
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--s-64);
+  }
+
+  .visual {
+    order: 2;
+  }
+
+  .frame {
+    height: min(68svh, 620px);
+    outline-offset: 12px;
+  }
+
+  .copy {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .promise {
+    font-size: var(--t-21);
+  }
+
+  .cta {
+    width: auto;
+    max-width: none;
+  }
+
+  .facts {
+    justify-content: flex-start;
+  }
+
+  .facts li:first-child {
+    padding-left: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes frameIn {
+  from {
+    outline-offset: 0;
+    outline-color: transparent;
+  }
+}
+
+@keyframes posterSettle {
+  from {
+    transform: scale(1.07);
+  }
+}

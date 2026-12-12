@@ -1,36 +1,38 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactElement } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Crest } from './Crest'
 import styles from './SiteHeader.module.css'
 
 const NAV = [
-  { href: '/menu', label: 'Menu' },
-  { href: '/custom-orders', label: 'Custom orders' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/pricing', label: 'Pricing & menu' },
+  { href: '/about', label: 'Our story' },
+  { href: '/contact', label: 'Contact & FAQ' },
 ]
 
-export function SiteHeader() {
+/**
+ * The header is the site's ribbon: a slim currant strip that carries the one
+ * line every page must say, then the crest, the wordmark and the way to order.
+ * The strip scrolls away; the bar beneath it stays.
+ */
+export function SiteHeader({ promise }: { promise: string }): ReactElement {
   const pathname = usePathname()
-  const [settled, setSettled] = useState(false)
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
-  useEffect(() => {
-    const onScroll = () => setSettled(window.scrollY > 80)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   // Close the mobile panel on navigation.
-  useEffect(() => setOpen(false), [pathname])
+  const [lastPath, setLastPath] = useState(pathname)
+  if (lastPath !== pathname) {
+    setLastPath(pathname)
+    setOpen(false)
+  }
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') {
         setOpen(false)
         toggleRef.current?.focus()
@@ -40,67 +42,70 @@ export function SiteHeader() {
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
 
-  const current = (href: string) =>
-    pathname === href ? ('page' as const) : undefined
+  const current = (href: string): 'page' | undefined =>
+    pathname === href ? 'page' : undefined
 
   return (
-    <header
-      className={styles.header}
-      data-settled={settled || open ? 'true' : 'false'}
-    >
-      <div className={`container ${styles.inner}`}>
-        <Link href="/" className={styles.wordmark}>
-          Sannidhi&rsquo;s Bakery
-        </Link>
+    <>
+      <p className={styles.strip}>{promise}</p>
 
-        <nav className={styles.nav} aria-label="Primary">
-          {NAV.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className={styles.link}
-              aria-current={current(href)}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
+      <header className={styles.header}>
+        <div className={`container ${styles.inner}`}>
+          <Link href="/" className={styles.brand}>
+            <Crest size={40} className={styles.crest} />
+            <span className={styles.wordmark}>Sannidhi&rsquo;s Bakery</span>
+          </Link>
 
-        <Link href="/custom-orders" className={`btn ${styles.cta}`}>
-          Start a custom order
-        </Link>
-
-        <button
-          ref={toggleRef}
-          type="button"
-          className={styles.toggle}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? 'Close' : 'Menu'}
-        </button>
-      </div>
-
-      {open && (
-        <div id="mobile-nav" className={`container ${styles.panel}`}>
-          <nav aria-label="Primary, mobile">
+          <nav className={styles.nav} aria-label="Primary">
             {NAV.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
-                className={styles.panelLink}
+                className={styles.link}
                 aria-current={current(href)}
               >
                 {label}
               </Link>
             ))}
           </nav>
-          <Link href="/custom-orders" className={`btn ${styles.panelCta}`}>
-            Start a custom order
+
+          <Link href="/custom-orders" className={`btn ${styles.cta}`}>
+            Request a cake
           </Link>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            className={styles.toggle}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className={styles.toggleBars} data-open={open} aria-hidden="true" />
+            <span>{open ? 'Close' : 'Menu'}</span>
+          </button>
         </div>
-      )}
-    </header>
+
+        {open && (
+          <div id="mobile-nav" className={`container ${styles.panel}`}>
+            <nav aria-label="Primary, mobile">
+              {NAV.map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className={styles.panelLink}
+                  aria-current={current(href)}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <Link href="/custom-orders" className={`btn btn--large ${styles.panelCta}`}>
+              Request a cake
+            </Link>
+          </div>
+        )}
+      </header>
+    </>
   )
 }

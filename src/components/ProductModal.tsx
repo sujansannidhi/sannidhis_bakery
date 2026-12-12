@@ -4,10 +4,8 @@ import { useCallback, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { Photo } from './Photo'
 import type { Product } from '@/lib/content'
-import site from '@/content/site.json'
+import { site, dollars } from '@/lib/site'
 import styles from './ProductModal.module.css'
-
-const priceLine = site.priceLine
 
 type Props = {
   product: Product | null
@@ -112,21 +110,23 @@ export function ProductModal({ product, onClose }: Props) {
             {product.name}
           </h2>
           <p className={styles.blurb}>{product.blurb}</p>
-          <p className={styles.price}>{priceLine}</p>
-
-          <p className={styles.detail}>
-            {/* TODO(owner): sizes and serving counts per product. Until the
-                servings guide exists this stays generic rather than guessing
-                how many people a cake feeds. */}
-            Sizes and servings are worked out per order. Tell us how many people
-            you are feeding and we will suggest a size.
-          </p>
+          {product.category === 'cakes' ? (
+            <p className={styles.detail}>
+              Fresh cream cakes start at {dollars(site.prices.sizes[0].from)}. We
+              quote the final price for your design.
+            </p>
+          ) : (
+            <p className={styles.detail}>
+              Made to order. Tell us how many you need and we will send a
+              price.
+            </p>
+          )}
 
           <Link
             href={`/custom-orders?product=${encodeURIComponent(product.id)}`}
-            className={`btn ${styles.cta}`}
+            className={`btn btn--large ${styles.cta}`}
           >
-            Request this
+            {product.category === 'cakes' ? 'Request a cake like this' : 'Request these'}
           </Link>
         </div>
       </div>
